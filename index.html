@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>片頭痛 予防薬えらびの目安ツール（スタッフ用）</title>
+<style>
+:root{
+  --bg:#f4f3ee;
+  --panel:#ffffff;
+  --ink:#26302e;
+  --muted:#5f6967;
+  --line:#d9ddd8;
+  --primary:#2f6f6a;
+  --primary-soft:#e3efed;
+  --good:#3b7f6a;
+  --good-soft:#e2f0ea;
+  --mid:#9a7b2a;
+  --mid-soft:#f6efd9;
+  --warn:#b4582e;
+  --warn-soft:#fbe9df;
+  --danger:#a4423a;
+  --danger-soft:#f7e3e1;
+  --grey:#8b9190;
+  --grey-soft:#ececea;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4{line-height:1.35;margin:0}
+p{margin:0 0 .6em}
+a{color:var(--primary)}
+
+/* ---------- ヘッダー ---------- */
+.site-header{background:var(--primary);color:#fff;padding:22px 0 20px}
+.site-header .clinic{font-size:.9rem;opacity:.9;margin:0 0 4px}
+.site-header h1{font-size:1.65rem;font-weight:700}
+.site-header .lead{margin:8px 0 12px;font-size:1rem;opacity:.95}
+.notice{
+  background:#fff8e6;color:#4a3b12;border:2px solid #e2c777;border-radius:var(--radius);
+  padding:12px 16px;font-weight:600;font-size:1rem;line-height:1.6;
+}
+.site-header .notice{margin:0}
+
+/* ---------- 2カラム ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 16px 40px}
+@media (min-width:980px){
+  .layout{grid-template-columns:minmax(380px,5fr) minmax(0,7fr);align-items:start}
+}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 22px}
+.panel h2{font-size:1.3rem;color:var(--primary);padding-bottom:8px;border-bottom:2px solid var(--primary-soft);margin-bottom:12px}
+.hint{color:var(--muted);font-size:.92rem}
+
+/* ---------- 入力フォーム ---------- */
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px 6px;margin:0 0 14px;min-width:0}
+legend{font-weight:700;color:var(--primary);padding:0 6px;font-size:1.05rem}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 10px}
+.field label{flex:1 1 220px}
+.field input[type=number]{
+  width:120px;min-height:46px;font-size:1.1rem;padding:6px 10px;border:1px solid #b7bdbb;border-radius:10px;
+  background:#fff;color:var(--ink);
+}
+.field .unit{color:var(--muted)}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7fb3ad;outline-offset:2px}
+.sub{font-weight:600;margin:8px 0 4px}
+.choices{display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:10px}
+.check,.radio{
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:46px;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:999px;background:#fafaf8;
+  cursor:pointer;user-select:none;line-height:1.3;
+}
+.check:hover,.radio:hover{border-color:var(--primary)}
+.check input,.radio input{width:1.35em;height:1.35em;margin:0;accent-color:var(--primary);flex:none}
+.check:has(input:checked),.radio:has(input:checked){background:var(--primary-soft);border-color:var(--primary);font-weight:600}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:48px;padding:8px 20px;border-radius:12px;border:2px solid var(--primary);
+  background:var(--primary);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;text-decoration:none;
+}
+.btn.secondary{background:#fff;color:var(--primary)}
+.btn.small{min-height:40px;padding:4px 14px;font-size:.95rem;font-weight:600}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.to-results{display:none}
+@media (max-width:979px){.to-results{display:inline-flex}}
+details.samples{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
+details.samples summary{cursor:pointer;color:var(--muted);font-size:.95rem}
+details.samples .btn-row{margin-top:10px}
+
+/* ---------- 結果 ---------- */
+.results-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.results-head .src{color:var(--muted);font-size:.9rem}
+.status{color:var(--muted);font-size:.9rem;margin:4px 0 10px}
+.alert{
+  border-radius:12px;padding:12px 14px 12px 16px;margin:0 0 12px;border-left:8px solid var(--grey);background:var(--grey-soft);
+}
+.alert h3{font-size:1.05rem;margin-bottom:2px}
+.alert p{margin:0}
+.alert.danger{border-left-color:var(--danger);background:var(--danger-soft)}
+.alert.danger h3{color:var(--danger)}
+.alert.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.alert.warn h3{color:var(--warn)}
+.alert.ok{border-left-color:var(--good);background:var(--good-soft)}
+.alert.ok h3{color:var(--good)}
+.alert.info{border-left-color:var(--primary);background:var(--primary-soft)}
+.alert.info h3{color:var(--primary)}
+
+.legend{font-size:.9rem;color:var(--muted);margin:14px 0 10px}
+details.principles{background:var(--primary-soft);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:.95rem}
+details.principles summary{cursor:pointer;font-weight:700;color:var(--primary)}
+details.principles ul{margin:8px 0 2px;padding-left:1.3em}
+details.principles li{margin:2px 0}
+.legend .badge{vertical-align:middle}
+
+.card{
+  background:var(--panel);border:1px solid var(--line);border-left:10px solid var(--good);
+  border-radius:var(--radius);padding:16px 18px 14px;margin:0 0 14px;
+}
+.card.mid{border-left-color:var(--mid)}
+.card.low{border-left-color:var(--grey)}
+.card.excluded{border-left-color:var(--grey);background:var(--grey-soft);color:var(--muted)}
+.card-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 14px}
+.card-head .rank{
+  flex:none;width:2.1em;height:2.1em;border-radius:50%;background:var(--primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;margin-top:3px;
+}
+.card.excluded .rank{background:var(--grey)}
+.card-head .names{flex:1 1 220px;min-width:0}
+.card-head h3{font-size:1.3rem}
+.card-head .brand{display:inline-block;white-space:nowrap;font-size:1rem;font-weight:500;color:var(--muted)}
+.card-head .class{color:var(--muted);font-size:.92rem}
+.score{flex:none;text-align:right;line-height:1}
+.score .num{font-size:2.3rem;font-weight:700}
+.score .pct{font-size:1.1rem;font-weight:700;margin-left:2px}
+.score .lbl{display:block;font-size:.78rem;color:var(--muted);margin-top:4px}
+.bar{height:14px;background:#e6e8e5;border-radius:7px;overflow:hidden;margin:10px 0 10px}
+.bar-fill{height:100%;background:var(--good);border-radius:7px;transition:width .25s}
+.card.mid .bar-fill{background:var(--mid)}
+.card.low .bar-fill,.card.excluded .bar-fill{background:var(--grey)}
+.badges{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:10px}
+.badge{display:inline-block;max-width:100%;padding:2px 11px;border-radius:14px;font-size:.85rem;font-weight:700;line-height:1.6;border:1px solid transparent}
+.b-grade{background:var(--primary-soft);color:var(--primary);border-color:#bcd8d4}
+.b-ok{background:var(--good-soft);color:var(--good);border-color:#b9d9cc}
+.b-cond{background:var(--mid-soft);color:#7a5f17;border-color:#e3d3a1}
+.b-off{background:var(--warn-soft);color:var(--warn);border-color:#ebc3ad}
+.b-caution{background:var(--mid-soft);color:#7a5f17;border-color:#e3d3a1}
+.b-strong{background:var(--warn-soft);color:var(--warn);border-color:#ebc3ad}
+.b-excl{background:#dfe1df;color:#4e5452;border-color:#c7cbc8}
+.b-tried{background:#e8e6f1;color:#4c4470;border-color:#cbc5de}
+.b-check{background:#f1f1f1;color:#555;border-color:#d5d5d5}
+.excl-box{background:#fff;border:1px solid #cfd3d1;border-radius:10px;padding:10px 12px;margin-bottom:10px;color:var(--ink)}
+.excl-box strong{color:var(--danger)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px;font-size:.98rem}
+.kv dt{font-weight:700;color:var(--muted);white-space:nowrap}
+.kv dd{margin:0}
+.card h4{font-size:1rem;color:var(--primary);margin:10px 0 4px}
+.card.excluded h4{color:var(--muted)}
+.reasons{list-style:none;margin:0;padding:0}
+.reasons li{display:flex;gap:10px;align-items:baseline;padding:3px 0;border-bottom:1px dotted #e1e4e1}
+.reasons li:last-child{border-bottom:none}
+.reasons .pt{flex:none;min-width:3.4em;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.reasons .plus{color:var(--good)}
+.reasons .minus{color:var(--warn)}
+.reasons .zero{color:var(--muted)}
+.reasons .base{color:var(--muted)}
+.reasons .tag{flex:none;font-size:.8rem;padding:0 8px;border-radius:999px;background:#eef0ee;color:#555;line-height:1.6;white-space:nowrap}
+.reasons .tag.caution{background:var(--mid-soft);color:#7a5f17}
+.reasons .tag.strong{background:var(--warn-soft);color:var(--warn)}
+.card .side{font-size:.98rem}
+.card details{margin-top:8px}
+.card summary{cursor:pointer;color:var(--primary);font-weight:600}
+.card.excluded summary{color:var(--muted)}
+.card details ul{margin:6px 0 0;padding-left:1.3em}
+
+/* ---------- フッター ---------- */
+.site-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.95rem}
+.site-footer .notice{margin-bottom:14px}
+.site-footer ul{margin:8px 0 0;padding-left:1.3em}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-weight:600}
+
+@media (max-width:480px){
+  html{font-size:17px}
+  .site-header h1{font-size:1.4rem}
+  .score .num{font-size:2rem}
+  .panel{padding:14px 12px 18px}
+}
+@media print{
+  .site-header,.inputs,.to-results,.btn,details.samples{display:none !important}
+  .layout{display:block;padding:0}
+  .card{break-inside:avoid;border:1px solid #999}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="clinic">福岡天神頭痛と肺のクリニック　医師・スタッフ用（下書き版）</p>
+    <h1>片頭痛 予防薬えらびの目安ツール</h1>
+    <p class="lead">患者さんの条件を入れると、片頭痛の予防薬ごとに「入力した条件にどれだけ合うか」を 0〜100% で計算し、高い順に理由とともに表示します。</p>
+    <div class="notice">このツールは診察の補助です。%は入力条件に合う度合いの目安で、効果の確率ではありません。処方は医師が判断します。</div>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <!-- ===================== 入力 ===================== -->
+  <section class="panel inputs" aria-labelledby="inputs-title">
+    <h2 id="inputs-title">患者さんの条件を入力</h2>
+    <p class="hint">入力すると結果（パソコンでは右側、スマホでは下側）がすぐに更新されます。入力した内容はこの画面の中だけで使い、保存も送信もしません。</p>
+
+    <form id="form" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>1. 頭痛の状況</legend>
+        <div class="field">
+          <label for="attacks">月の片頭痛発作の回数</label>
+          <input type="number" id="attacks" min="0" max="31" step="1" inputmode="numeric"><span class="unit">回／月</span>
+        </div>
+        <div class="field">
+          <label for="disabling">生活に支障が出る頭痛の月の日数</label>
+          <input type="number" id="disabling" min="0" max="31" step="1" inputmode="numeric"><span class="unit">日／月</span>
+        </div>
+        <div class="field">
+          <label for="hdays">月の頭痛日数（片頭痛以外も含めた、頭痛のあった日）</label>
+          <input type="number" id="hdays" min="0" max="31" step="1" inputmode="numeric"><span class="unit">日／月</span>
+        </div>
+        <p class="sub">発作の重さ</p>
+        <div class="choices" role="radiogroup" aria-label="発作の重さ">
+          <label class="radio"><input type="radio" name="severity" value="軽い">軽い</label>
+          <label class="radio"><input type="radio" name="severity" value="中くらい">中くらい</label>
+          <label class="radio"><input type="radio" name="severity" value="重い">重い・寝込む</label>
+        </div>
+        <p class="sub">急性期治療薬（トリプタンなど）で十分に効かない・使えない</p>
+        <div class="choices" role="radiogroup" aria-label="急性期治療薬で十分に効かない・使えない">
+          <label class="radio"><input type="radio" name="acute" value="yes">はい</label>
+          <label class="radio"><input type="radio" name="acute" value="no" checked>いいえ</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. 年齢</legend>
+        <div class="field">
+          <label for="age">年齢</label>
+          <input type="number" id="age" min="0" max="120" step="1" inputmode="numeric"><span class="unit">歳</span>
+        </div>
+        <p class="hint"><span data-num="age-child">15</span>歳未満・<span data-num="age-young">25</span>歳未満・<span data-num="age-old">65</span>歳以上では、一部の薬に自動で注意がつきます（<span data-num="age-child">15</span>歳以上は薬の上では成人として扱います）。</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. 妊娠・授乳</legend>
+        <div class="choices">
+          <label class="check"><input type="checkbox" data-cond="妊娠中">妊娠中</label>
+          <label class="check"><input type="checkbox" data-cond="妊娠の可能性">妊娠の可能性がある</label>
+          <label class="check"><input type="checkbox" data-cond="妊娠希望">妊娠を希望している</label>
+          <label class="check"><input type="checkbox" data-cond="授乳中">授乳中</label>
+          <label class="check"><input type="checkbox" data-cond="妊娠可能年齢">妊娠できる年齢の女性（今は妊娠の予定なし）</label>
+        </div>
+        <p class="hint">妊娠中・妊娠の可能性があるときは、当院の方針により、トリプタノール（アミトリプチリン）とインデラル（プロプラノロール）以外の薬は「使えない可能性」になります（漢方の呉茱萸湯は、低い点数で残ります）。「妊娠できる年齢の女性」は、今は妊娠の予定がない方に使います。セレニカ（バルプロ酸）を第一選択としないなどの注意がつきます（ガイドライン）。</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. 持病</legend>
+        <div class="choices">
+          <label class="check"><input type="checkbox" data-cond="高血圧">高血圧</label>
+          <label class="check"><input type="checkbox" data-cond="低血圧">低血圧</label>
+          <label class="check"><input type="checkbox" data-cond="徐脈">徐脈（脈が遅い）</label>
+          <label class="check"><input type="checkbox" data-cond="喘息">喘息</label>
+          <label class="check"><input type="checkbox" data-cond="うつ">うつ</label>
+          <label class="check"><input type="checkbox" data-cond="不眠">不眠</label>
+          <label class="check"><input type="checkbox" data-cond="てんかん">てんかん</label>
+          <label class="check"><input type="checkbox" data-cond="緑内障_閉塞隅角">緑内障（閉塞隅角）</label>
+          <label class="check"><input type="checkbox" data-cond="緑内障_開放隅角">緑内障（開放隅角）</label>
+          <label class="check"><input type="checkbox" data-cond="緑内障_種類不明">緑内障（種類がわからない）</label>
+          <label class="check"><input type="checkbox" data-cond="前立腺肥大">前立腺肥大</label>
+          <label class="check"><input type="checkbox" data-cond="尿閉">尿閉（尿が出ない）</label>
+          <label class="check"><input type="checkbox" data-cond="肝臓の病気">肝臓の病気</label>
+          <label class="check"><input type="checkbox" data-cond="腎臓の病気">腎臓の病気</label>
+          <label class="check"><input type="checkbox" data-cond="肥満">肥満</label>
+          <label class="check"><input type="checkbox" data-cond="心臓の病気">心臓の病気</label>
+        </div>
+        <p class="hint">緑内障は種類で扱いが変わります（トリプタノール（アミトリプチリン）は閉塞隅角で使えません）。前立腺肥大で尿が出ない状態（尿閉）があれば「尿閉」にもチェックしてください。</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. 副作用の気がかり・希望</legend>
+        <div class="choices">
+          <label class="check"><input type="checkbox" data-cond="眠気">眠気</label>
+          <label class="check"><input type="checkbox" data-cond="体重増加">体重増加</label>
+          <label class="check"><input type="checkbox" data-cond="めまい">めまい</label>
+          <label class="check"><input type="checkbox" data-cond="だるさ">だるさ</label>
+          <label class="check"><input type="checkbox" data-cond="口の渇き">口の渇き</label>
+          <label class="check"><input type="checkbox" data-cond="注射が苦手">注射が苦手</label>
+          <label class="check"><input type="checkbox" data-cond="費用をおさえたい">費用をおさえたい</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. 鎮痛薬の使いすぎ</legend>
+        <div class="choices">
+          <label class="check"><input type="checkbox" data-cond="MOH_トリプタン複合">トリプタン・複合鎮痛薬を月<span data-num="moh-a">10</span>日以上使っている</label>
+          <label class="check"><input type="checkbox" data-cond="MOH_単純鎮痛薬">市販薬などの単純な鎮痛薬を月<span data-num="moh-b">15</span>日以上使っている</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>7. 既に試して効かなかった、または副作用で続けられなかった予防薬</legend>
+        <div class="choices" id="tried-list"><!-- 薬の一覧から自動で作ります --></div>
+      </fieldset>
+
+      <div class="btn-row">
+        <button type="button" class="btn secondary" id="clear-btn">入力をすべて消す</button>
+        <a class="btn to-results" href="#results">結果を見る ↓</a>
+      </div>
+
+      <details class="samples">
+        <summary>動作確認用の例を入れる（README に載せている3つの例）</summary>
+        <div class="btn-row">
+          <button type="button" class="btn small secondary" data-sample="1">例1：高血圧のある中年の方</button>
+          <button type="button" class="btn small secondary" data-sample="2">例2：喘息とうつのある若い女性</button>
+          <button type="button" class="btn small secondary" data-sample="3">例3：予防薬2種類が効かなかった月8日の方</button>
+        </div>
+      </details>
+    </form>
+  </section>
+
+  <!-- ===================== 結果 ===================== -->
+  <section class="panel results" id="results" aria-labelledby="results-title">
+    <div class="results-head">
+      <h2 id="results-title">結果（条件に合う度合いの目安）</h2>
+      <span class="src">出典：頭痛の診療ガイドライン2021（予防療法の章 CQ II-3-1〜3）</span>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div id="alerts"></div>
+    <p class="legend">
+      表示順は%の高い順です（同じ%のときは、注意のない薬、「注意」の薬、「強い注意」の薬の順に表示します）。<span class="badge b-excl">使えない可能性</span>の薬は 0% にして一番下に灰色で表示します。
+      <span class="badge b-caution">注意</span>＝慎重に使う条件に当たるため減点、
+      <span class="badge b-strong">強い注意</span>＝妊娠などで特に慎重、
+      <span class="badge b-tried">試し済み</span>＝既に試して効かなかった・続けられなかった薬。
+      理由の文章の「院内方針」は当院の院長が決めた扱い、「院長確認」は院長が確認した扱い、「要確認」は確認がまだの扱いです。薬の名前は「商品名（一般名）」で表示しています。<br>
+      ガイドライン2021の表1にもとづく表示：<strong>推奨の強さ</strong>（強い／弱い）、<strong>エビデンスの確実性</strong>（A／B／C）、<strong>副作用の頻度</strong>（まれ／時々／頻繁）、
+      <strong>薬効 group</strong>（1＝有効、2＝ある程度有効、3＝経験的に有効、4＝有効だが副作用に注意、5＝無効）。
+    </p>
+    <details class="principles">
+      <summary>予防療法の進め方（ガイドライン2021の要点）</summary>
+      <ul>
+        <li>薬の選び方：共存症（持病）と片頭痛の両方を治療できる薬を選ぶ。持病の禁忌にあたらない薬を選ぶ。妊娠の有無・予定も考える（CQ II-3-4）。</li>
+        <li>少量から始めて、副作用がなければ効果が出る量までゆっくり増やす（CQ II-3-3・4）。</li>
+        <li>効果の判定には少なくとも2か月（2〜3か月）かかる。発作の回数または頭痛日数が50%以上減れば有効と考える。頭痛ダイアリーが役に立つ（CQ II-3-3・4・5）。</li>
+        <li>効果があれば、副作用がなければ少なくとも3か月、無理なく続けられれば6〜12か月続ける。頭痛が落ち着けば、ゆっくり減らして中止を検討する（CQ II-3-5）。</li>
+        <li>十分な量と期間で効かなければ、他の薬に変える（CQ II-3-4）。</li>
+        <li>薬を使わない方法（認知行動療法、鍼、有酸素運動、ニューロモデュレーションなど）も、妊娠中・授乳中や薬が使いにくい人で考慮する（CQ II-3-3）。</li>
+      </ul>
+    </details>
+    <div id="cards"><p class="alert danger" role="alert">結果を表示できません。index.html の DATA の書き方（行の終わりの , や、文章を囲む ' の抜け、全角の数字・記号、文章の途中の改行）を確認するか、直前の変更を元に戻してください。</p></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="notice">このツールは診察の補助です。%は入力条件に合う度合いの目安で、効果の確率ではありません。処方は医師が判断します。</div>
+    <p><strong>出典：頭痛の診療ガイドライン2021</strong>（日本神経学会・日本頭痛学会・日本神経治療学会 監修）予防療法の章（CQ II-3-1〜3）を中心に、薬の使い分け（CQ II-3-4・5）、各薬の項（CQ II-3-6〜10・14）、妊娠・授乳（CQ II-2-13）、漢方薬（CQ I-14）、小児・思春期（CQ VII-5）の要点を、このツール用に言いかえてまとめています。原文の引用ではありません。</p>
+    <ul>
+      <li>院長に確認した項目は反映済みです（2026-12-02）。そのほかの注意の判定と、薬の説明の文章（副作用・補足）は<strong>下書き</strong>で、確認がまだです。</li>
+      <li>入力した内容は保存も送信もしません（画面を閉じると消えます）。</li>
+      <li>アクイプタ（アトゲパント）・ナルティーク（リメゲパント）の情報と、漢方薬の妊娠中の扱いは、2026年12月に添付文書などを調べて入れています（添付文書の原本は直接開けていません。要確認）。そのほかは、2021年より後に承認・改訂された情報を反映していない可能性があります。</li>
+    </ul>
+    <div class="meta">
+      <span>最終更新日：<span id="updated"></span></span>
+      <span>医師確認：<span id="reviewed"></span></span>
+      <span>福岡天神頭痛と肺のクリニック　院内用</span>
+    </div>
+  </div>
+</footer>
+<script>
+/* =====================================================================================
+   【医師の方へ】ここから「DATA はここまで」の行までが、薬の情報と点数のルールです。
+   直すのは、この DATA の中の、説明ではない行（`基本点: 70,` や `理由: '...'` など）の数字と文章だけです。
+   日本語の説明（`//` のあとや、この枠のような部分）は書きかえても動きは変わりません。
+   DATA より下の「プログラム本体」は触らなくて大丈夫です。
+
+   ■ 全体の考え方
+     ・%は「効く確率」ではなく、「入力した条件にどれだけ合うか」の目安です。
+     ・薬ごとに「基本点」から出発し、条件に当たるごとに点を足したり引いたりして、最後に 0〜100 にそろえます。
+     ・「禁忌」に当たった薬は 0% にして、灰色で「使えない可能性」と表示します。
+
+   ■ 薬の名前の出し方
+     画面では「商品名（一般名）」の形で表示します（例：インデラル（プロプラノロール））。
+     `商品名:` が商品名、`名前:` が一般名です。商品名を空（''）にすると、名前だけを表示します（漢方）。
+     理由や補足の文章の中でほかの薬にふれるときも、「商品名（一般名）」の形で書いてください。
+
+   ■ ガイドライン2021（CQ II-3-2 表1）の見方
+     表1には「推奨の強さ（強い／弱い）」「エビデンスの確実性（A／B／C）」「副作用の頻度」「薬効 group」「推奨用量」があります。
+     このツールでは、この表の「エビデンスの確実性」を `グレード:` に入れています。
+     薬効 group（表2）：1＝有効、2＝ある程度有効、3＝経験的に有効、4＝有効だが副作用に注意、5＝無効。
+     表1の印：＊＝保険診療で片頭痛への適応外使用が認められている、＊＊＝保険適用外、†＝2021年の時点で国内で販売されていなかった薬。
+
+   ■ 薬ごとの項目
+     推奨の強さ … '強い' か '弱い'（表1に書かれていない薬は ''）
+     グレード   … エビデンスの確実性 'A' 'B' 'C'（表1にない薬は ''）
+     副作用の頻度 … 表1の「副作用」の欄（まれ／時々／頻繁 など）
+     グループ   … 薬効 group（1〜5。表1にない薬は ''）
+     基本点     … その薬の出発点。エビデンスA＝70、B＝50、呉茱萸湯（予防薬の表にない）＝40 を目安にしています。
+     用量       … 1日量の目安（カードにそのまま表示）
+     保険       … 区分（「適用」「条件あり」「審査上可」「適用外」「要確認」）と説明文
+     副作用     … 主な副作用（カードにそのまま表示）
+     補足       … カードの「補足・注意事項」に出る文章の一覧
+     調整       … 条件に当たったときの加点・減点のルール（下記）
+
+   ■ 調整（ルール）の書き方
+     { 条件: '高血圧', 種類: '加点', 点: 20, 理由: '高血圧をいっしょに治療できるため' }
+       条件 … 下の一覧にある名前を、1文字もちがえずに書く（画面のチェック項目の文字とはちがう名前があります）
+       種類 … 「加点」「減点」「注意」「強い注意」「禁忌」「注記」のどれか
+                加点／減点   … 点を足す／引く（「注意」の表示はしない。希望・気がかりに使う）
+                注意         … 点を引いて、カードに「注意」と表示（慎重に使う条件）
+                強い注意     … 点を引いて、カードに「強い注意」と表示（特に慎重な条件）
+                禁忌         … その薬を 0% にして「使えない可能性」と表示（点は使わない）
+                注記         … 点は変えず、理由の欄にメモを表示（点は 0 と書く）
+       点   … 足す点はプラス、引く点はマイナスで書く（マイナスはキーボードの半角の - ）
+       理由 … カードに表示する文章
+     ※ 名前や種類を書きまちがえると、結果のいちばん上（スマホでは入力欄の下）に「DATA の書き方を確認してください」と出ます。
+
+   ■ 使える「条件」の名前（画面のチェック項目と対応しています）
+       持病        ：高血圧、低血圧、徐脈、喘息、うつ、不眠、てんかん、緑内障_閉塞隅角、緑内障_開放隅角、緑内障_種類不明、
+                      前立腺肥大、尿閉、肝臓の病気、腎臓の病気、肥満、心臓の病気
+       気がかり    ：眠気、体重増加、めまい、だるさ、口の渇き、注射が苦手、費用をおさえたい
+       妊娠・授乳  ：妊娠中、妊娠の可能性、妊娠希望、授乳中、妊娠可能年齢（妊娠できる年齢の女性）、
+                      妊娠関連（←妊娠中・妊娠の可能性・妊娠希望のどれかにチェックがあると自動で付く）
+       鎮痛薬      ：MOH_トリプタン複合、MOH_単純鎮痛薬、鎮痛薬の使いすぎ（←どちらかにチェックがあると自動で付く）
+       年齢（自動）：小児（15歳未満）、若年（25歳未満）、高齢（65歳以上）  ※区切りの歳は「共通」で変えられます
+
+   ■ 「試し済み」の減点と「抗CGRP抗体の保険条件」の点は、「共通」の中の数字で変えます。
+
+   ■ 上乗せで使う薬（トピナ（トピラマート））
+     薬に「上乗せ: { 元の薬: 'valproate', 元の薬がまだのときの点: -30 }」と書くと、次のように扱います。
+       ・元の薬（セレニカ（バルプロ酸））が禁忌で使えないとき → この薬も 0%（使えない可能性）
+       ・元の薬がまだ「試し済み」でないとき → 「元の薬がまだのときの点」を足す。さらに、元の薬より高い%にはしない（まず元の薬から始めるため）
+       ・元の薬が「試し済み」のとき → 点は変えず、上乗せの候補であることを表示
+
+   ■ 理由の文章の中のしるし
+       「院内方針」… 当院の院長が決めた扱い（2026-12-02）
+       「院長確認」… 作成者が入れた扱いを、院長が確認したもの
+       「要確認」  … 院長の確認がまだのもの、またはガイドライン以外の情報にもとづくもの
+
+   ■ 院内方針（2026-12-02 院長）
+       ・妊娠中／妊娠の可能性があるときに使える予防薬は、トリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ。
+         ほかの薬は 0%。ただし漢方（呉茱萸湯）は、使えないわけではないため、低い点数で残す
+       ・妊娠希望のとき：アクイプタ（アトゲパント）とナルティーク（リメゲパント）は、妊娠がわかる直前まで内服してよい
+       ・15歳以上は薬の上では成人として扱う（抗CGRP抗体・アクイプタ・ナルティークは15歳未満を 0%）
+       ・インデラル（プロプラノロール）：喘息は禁忌、低血圧・徐脈は減点
+       ・トリプタノール（アミトリプチリン）：閉塞隅角緑内障と尿閉は禁忌、開放隅角緑内障・口の渇きは減点
+       ・ブロプレス（カンデサルタン）：妊娠希望も禁忌　・ミグシス（ロメリジン）：妊娠中・妊娠の可能性は禁忌
+       ・トピナ（トピラマート）：セレニカ（バルプロ酸）を処方したうえで上乗せして処方する
+   ===================================================================================== */
+const DATA = {
+  更新日: '2026-12-02',   // 画面の下に表示する「最終更新日」
+  医師確認: '一部済（2026-12-02 院長に確認した項目を反映。そのほかの注意の判定と薬の説明の文章は未確認）',   // すべて確認したら「済（2026-xx-xx 〇〇）」などに書きかえる
+
+  // ---------- 全体に共通する数字 ----------
+  共通: {
+    // 予防療法を検討する目安（ガイドライン CQ II-3-1：発作が月2回以上、または生活に支障をきたす頭痛が月3日以上）
+    予防療法の目安: { 月の発作回数: 2, 支障のある頭痛の月の日数: 3 },
+
+    // 鎮痛薬の使いすぎの目安（入力欄と注意の文章に使います）
+    MOHの目安: { トリプタン複合鎮痛薬の月の使用日数: 10, 単純鎮痛薬の月の使用日数: 15 },
+
+    // 月の頭痛日数がこの日数以上なら「慢性片頭痛の可能性」の注意を出す
+    慢性片頭痛の目安_月の頭痛日数: 15,
+
+    // 年齢の区切り（この歳で自動の条件が付く）
+    //   小児：院内方針（2026-12-02）… 日本では15歳以上を薬の上では成人として扱うため、15歳未満を小児とする
+    //   ※ ここを変えたら、各薬の `条件: '小児'` `条件: '若年'` の理由の文章にある歳の数字も直してください
+    年齢の区切り: { 小児: 15, 若年: 25, 高齢: 65 },
+
+    // 既に試して効かなかった・続けられなかった薬の減点
+    試し済みの減点: -40,
+
+    // 同じなかまの条件が重なってチェックされたときは、いちばん大きい減点だけを数える（二重に引かないため）
+    重ねて数えない条件: [
+      ['妊娠中', '妊娠の可能性', '妊娠希望', '妊娠可能年齢'],
+      ['緑内障_閉塞隅角', '緑内障_種類不明', '緑内障_開放隅角'],
+    ],
+
+    // 抗CGRP抗体（注射）を保険で使う条件の目安（院長確認 2026-12-02：この条件でよい）
+    //   月の片頭痛日数は、このツールでは「月の頭痛日数」の入力を目安として使います（院長確認）
+    //   ※ 日数を変えたら、抗CGRP抗体3剤の `保険:` の説明にある「月4日以上」も直してください
+    抗CGRP抗体の保険条件: {
+      月の片頭痛日数の目安: 4,                 // この日数以上
+      条件を満たすときの加点: 15,              // 既存の飲み薬の予防薬が「試し済み」のとき
+      禁忌で使えない薬があるときの加点: 5,     // 試し済みはないが、飲み薬の予防薬に禁忌（0%）のものがあるとき（院長確認）
+      満たさないときの減点: -30,               // 上のどちらにも当たらないとき
+    },
+  },
+
+  // ---------- 薬の一覧（同じ%で注意の強さも同じときは、ここに書いた順に並びます） ----------
+  薬: [
+    // ===== 抗CGRP抗体（注射） =====
+    {
+      id: 'galcanezumab',
+      名前: 'ガルカネズマブ', 商品名: 'エムガルティ',
+      分類: '抗CGRP抗体（皮下注射）',
+      推奨の強さ: '強い', グレード: 'A', 副作用の頻度: 'まれ', グループ: 1,
+      基本点: 70,
+      用量: '120mg を月1回、皮下注射（初回のみ 240mg）',
+      保険: { 区分: '条件あり', 説明: '保険適用（片頭痛発作の発症抑制。2021年承認）。使うには保険の要件と最適使用推進ガイドラインの条件（月4日以上の片頭痛日数、既存の予防薬が効かない・使えない、処方する医師・施設の要件など）を満たす必要がある。薬の値段が高い。' },
+      副作用: '注射した部位の痛み・赤み・かゆみ、鼻やのどの炎症、便秘、過敏症（まれ）',
+      補足: [
+        'ガイドライン：既存の予防薬が効かない人にも有効性が確認されている。費用が高いことが課題',
+        '参考（米国頭痛学会の基準）：18歳以上、有効性が確立した予防薬を2種類以上・6週間使っても効果がない／続けられない、中等度以上の重症度。国内では保険の要件と最適使用推進ガイドラインに従う',
+        '効果の判定は3か月を目安にし、効果がなければ中止を検討する（要確認）',
+        '既存の予防薬との併用は、エビデンスは不十分だが否定されていない（ガイドライン）',
+        '半減期が約1か月と長く、やめても体から抜けるまで5〜6か月ほどかかる。妊娠を考えている人では早めに相談する（要確認）',
+        '鎮痛薬の使いすぎがある場合は、その見直しも並行して行う（要確認）',
+        '在宅での自己注射の扱い（できるかどうか・条件）は要確認',
+      ],
+      抗CGRP抗体: true,
+      既存の飲み薬の予防薬: false,
+      調整: [
+        { 条件: '注射が苦手',     種類: '減点',     点: -25, 理由: '注射が苦手なため（注射薬）' },
+        { 条件: '費用をおさえたい', 種類: '減点',   点: -25, 理由: '費用をおさえたいため（薬の値段が高い）' },
+        { 条件: '妊娠中',         種類: '禁忌',              理由: '妊娠中は使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。妊娠中の使用によるリスクのエビデンスは十分でない（ガイドライン）' },
+        { 条件: '妊娠の可能性',   種類: '禁忌',              理由: '妊娠の可能性があるときは使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。妊娠中の使用によるリスクのエビデンスは十分でない（ガイドライン）' },
+        { 条件: '妊娠希望',       種類: '強い注意', 点: -30, 理由: '体に長く残る薬（半減期が約1か月）のため、妊娠の前に中止するには数か月が必要（ガイドライン：半減期の長い薬に注意）' },
+        { 条件: '妊娠可能年齢',   種類: '注意',     点: -5,  理由: '半減期が長い薬のため、妊娠の計画があるときは中止の時期に注意（ガイドライン）' },
+        { 条件: '授乳中',         種類: '注意',     点: -25, 理由: '授乳中の安全性は確立していない（母乳への移行は不明）' },
+        { 条件: '小児',           種類: '禁忌',              理由: '15歳未満には使わない（院内方針：15歳以上を薬の上では成人として扱う）。小児の予防薬としてガイドラインに挙げられていない' },
+        { 条件: '心臓の病気',     種類: '注意',     点: -10, 理由: '心臓・血管の病気がある人での安全性のデータが少ない（要確認）' },
+        { 条件: '高齢',           種類: '注意',     点: -5,  理由: '高齢者での使用経験が少ない（要確認）' },
+        { 条件: '鎮痛薬の使いすぎ', 種類: '注記',   点: 0,   理由: '鎮痛薬の使いすぎがある場合、保険の条件ではその対応も求められる（要確認）' },
+      ],
+    },
+    {
+      id: 'fremanezumab',
+      名前: 'フレマネズマブ', 商品名: 'アジョビ',
+      分類: '抗CGRP抗体（皮下注射）',
+      推奨の強さ: '強い', グレード: 'A', 副作用の頻度: 'まれ', グループ: 1,
+      基本点: 70,
+      用量: '225mg を4週に1回、または 675mg を12週に1回、皮下注射',
+      保険: { 区分: '条件あり', 説明: '保険適用（片頭痛発作の発症抑制。2021年承認）。使うには保険の要件と最適使用推進ガイドラインの条件（月4日以上の片頭痛日数、既存の予防薬が効かない・使えない、処方する医師・施設の要件など）を満たす必要がある。薬の値段が高い。' },
+      副作用: '注射した部位の痛み・赤み・かゆみ、鼻やのどの炎症、便秘、過敏症（まれ）',
+      補足: [
+        '12週に1回の投与も選べるため、通院や注射の回数を減らしたい人に向く',
+        'ガイドライン：既存の予防薬が効かない人にも有効性が確認されている。費用が高いことが課題',
+        '参考（米国頭痛学会の基準）：18歳以上、有効性が確立した予防薬を2種類以上・6週間使っても効果がない／続けられない、中等度以上の重症度。国内では保険の要件と最適使用推進ガイドラインに従う',
+        '効果の判定は3か月を目安にし、効果がなければ中止を検討する（要確認）',
+        '既存の予防薬との併用は、エビデンスは不十分だが否定されていない（ガイドライン）',
+        '半減期が約1か月と長く、やめても体から抜けるまで5〜6か月ほどかかる。妊娠を考えている人では早めに相談する（要確認）',
+        '在宅での自己注射の扱い（できるかどうか・条件）は要確認',
+      ],
+      抗CGRP抗体: true,
+      既存の飲み薬の予防薬: false,
+      調整: [
+        { 条件: '注射が苦手',     種類: '減点',     点: -20, 理由: '注射が苦手なため（注射薬。ただし12週に1回の投与も選べる）' },
+        { 条件: '費用をおさえたい', 種類: '減点',   点: -25, 理由: '費用をおさえたいため（薬の値段が高い）' },
+        { 条件: '妊娠中',         種類: '禁忌',              理由: '妊娠中は使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。妊娠中の使用によるリスクのエビデンスは十分でない（ガイドライン）' },
+        { 条件: '妊娠の可能性',   種類: '禁忌',              理由: '妊娠の可能性があるときは使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。妊娠中の使用によるリスクのエビデンスは十分でない（ガイドライン）' },
+        { 条件: '妊娠希望',       種類: '強い注意', 点: -30, 理由: '体に長く残る薬（半減期が約1か月）のため、妊娠の前に中止するには数か月が必要（ガイドライン：半減期の長い薬に注意）' },
+        { 条件: '妊娠可能年齢',   種類: '注意',     点: -5,  理由: '半減期が長い薬のため、妊娠の計画があるときは中止の時期に注意（ガイドライン）' },
+        { 条件: '授乳中',         種類: '注意',     点: -25, 理由: '授乳中の安全性は確立していない（母乳への移行は不明）' },
+        { 条件: '小児',           種類: '禁忌',              理由: '15歳未満には使わない（院内方針：15歳以上を薬の上では成人として扱う）。小児の予防薬としてガイドラインに挙げられていない' },
+        { 条件: '心臓の病気',     種類: '注意',     点: -10, 理由: '心臓・血管の病気がある人での安全性のデータが少ない（要確認）' },
+        { 条件: '高齢',           種類: '注意',     点: -5,  理由: '高齢者での使用経験が少ない（要確認）' },
+        { 条件: '鎮痛薬の使いすぎ', 種類: '注記',   点: 0,   理由: '鎮痛薬の使いすぎがある場合、保険の条件ではその対応も求められる（要確認）' },
+      ],
+    },
+    {
+      id: 'erenumab',
+      名前: 'エレヌマブ', 商品名: 'アイモビーグ',
+      分類: '抗CGRP受容体抗体（皮下注射）',
+      推奨の強さ: '強い', グレード: 'A', 副作用の頻度: 'まれ', グループ: 1,
+      基本点: 70,
+      用量: '70mg を4週に1回、皮下注射',
+      保険: { 区分: '条件あり', 説明: '保険適用（片頭痛発作の発症抑制。2021年承認）。使うには保険の要件と最適使用推進ガイドラインの条件（月4日以上の片頭痛日数、既存の予防薬が効かない・使えない、処方する医師・施設の要件など）を満たす必要がある。薬の値段が高い。' },
+      副作用: '注射した部位の痛み・赤み、鼻やのどの炎症、便秘（強いことがある）、筋肉のけいれん、血圧上昇の報告',
+      補足: [
+        '便秘が問題になることがあり、海外で安全性情報が出ている（ガイドライン）。もともと便秘がある人では注意',
+        '鎮痛薬の使いすぎ（MOH）を合併した慢性片頭痛でも効果が示されている（ガイドライン）',
+        'ガイドライン：既存の予防薬が効かない人にも有効性が確認されている。費用が高いことが課題',
+        '参考（米国頭痛学会の基準）：18歳以上、有効性が確立した予防薬を2種類以上・6週間使っても効果がない／続けられない、中等度以上の重症度。国内では保険の要件と最適使用推進ガイドラインに従う',
+        '効果の判定は3か月を目安にし、効果がなければ中止を検討する（要確認）',
+        '体に長く残る薬のため、妊娠を考えている人では早めに相談する（要確認）',
+        '在宅での自己注射の扱い（できるかどうか・条件）は要確認',
+      ],
+      抗CGRP抗体: true,
+      既存の飲み薬の予防薬: false,
+      調整: [
+        { 条件: '注射が苦手',     種類: '減点',     点: -25, 理由: '注射が苦手なため（注射薬）' },
+        { 条件: '費用をおさえたい', 種類: '減点',   点: -25, 理由: '費用をおさえたいため（薬の値段が高い）' },
+        { 条件: '高血圧',         種類: '注意',     点: -5,  理由: '発売後に血圧上昇の報告があるため（ガイドライン以外の情報・要確認）' },
+        { 条件: '妊娠中',         種類: '禁忌',              理由: '妊娠中は使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。妊娠中の使用によるリスクのエビデンスは十分でない（ガイドライン）' },
+        { 条件: '妊娠の可能性',   種類: '禁忌',              理由: '妊娠の可能性があるときは使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。妊娠中の使用によるリスクのエビデンスは十分でない（ガイドライン）' },
+        { 条件: '妊娠希望',       種類: '強い注意', 点: -30, 理由: '体に長く残る薬のため、妊娠の前に中止するには数か月が必要（ガイドライン：半減期の長い薬に注意）' },
+        { 条件: '妊娠可能年齢',   種類: '注意',     点: -5,  理由: '半減期が長い薬のため、妊娠の計画があるときは中止の時期に注意（ガイドライン）' },
+        { 条件: '授乳中',         種類: '注意',     点: -25, 理由: '授乳中の安全性は確立していない（母乳への移行は不明）' },
+        { 条件: '小児',           種類: '禁忌',              理由: '15歳未満には使わない（院内方針：15歳以上を薬の上では成人として扱う）。小児の予防薬としてガイドラインに挙げられていない' },
+        { 条件: '心臓の病気',     種類: '注意',     点: -10, 理由: '心臓・血管の病気がある人での安全性のデータが少ない（要確認）' },
+        { 条件: '高齢',           種類: '注意',     点: -5,  理由: '高齢者での使用経験が少ない（要確認）' },
+        { 条件: '鎮痛薬の使いすぎ', 種類: '注記',   点: 0,   理由: '鎮痛薬の使いすぎがある場合、保険の条件ではその対応も求められる（要確認）。使いすぎを合併した人でも効果の報告がある' },
+      ],
+    },
+
+    // ===== 飲み薬（既存の予防薬） =====
+    {
+      id: 'valproate',
+      名前: 'バルプロ酸', 商品名: 'セレニカ',
+      分類: '抗てんかん薬（飲み薬）',
+      推奨の強さ: '強い', グレード: 'A', 副作用の頻度: '時々〜頻繁', グループ: 1,
+      基本点: 70,
+      用量: '1日 400〜600mg（血中濃度 21〜50μg/mL が目安）',
+      保険: { 区分: '適用', 説明: '保険適用（片頭痛発作の発症抑制）' },
+      副作用: '眠気、体重増加、手のふるえ、脱毛、吐き気、肝機能障害、血小板減少、高アンモニア血症。妊娠中の使用で赤ちゃんの先天異常（神経管閉鎖障害など）や発達への影響',
+      補足: [
+        '同じ成分の薬：デパケン、デパケンR、バレリン など',
+        '妊娠できる年齢の女性では第一選択としない。使う場合は葉酸を併用する（ガイドライン）。避妊の確認も行う（添付文書など・要確認）',
+        '思春期の女子では、赤ちゃんの先天異常の問題があるため使うべきでないとされている（ガイドライン）。10代でも「妊娠できる年齢の女性」にチェックする',
+        '血中濃度を定期的に測り 21〜50μg/mL を保つ。50 以上に上げても効果は乏しい（ガイドライン）',
+        'カルバペネム系抗菌薬（メロペン（メロペネム）など）との併用は禁忌',
+        '定期的に血液検査（肝機能・血小板・アンモニア）を行う',
+        '小児では、生活への支障が大きく、ほかの薬が効かず、脳波にてんかん波がある場合などに限り慎重に使う（ガイドライン）',
+        'トピナ（トピラマート）を使うときは、この薬を処方したうえで上乗せして処方する（院内方針）',
+      ],
+      抗CGRP抗体: false,
+      既存の飲み薬の予防薬: true,
+      調整: [
+        { 条件: 'てんかん',     種類: '加点',     点: 20,  理由: 'てんかんの治療にもなるため（共存症と片頭痛の両方を治療できる薬を選ぶ：ガイドライン）' },
+        { 条件: '妊娠中',       種類: '禁忌',              理由: '妊婦または妊娠している可能性のある女性では禁忌（ガイドライン。赤ちゃんの先天異常と発達への影響）' },
+        { 条件: '妊娠の可能性', 種類: '禁忌',              理由: '妊婦または妊娠している可能性のある女性では禁忌（ガイドライン。赤ちゃんの先天異常と発達への影響）' },
+        { 条件: '妊娠希望',     種類: '禁忌',              理由: '妊娠を希望している女性には、先天異常を起こすおそれのある薬は使わない（ガイドライン）' },
+        { 条件: '妊娠可能年齢', 種類: '注意',     点: -20, 理由: '妊娠できる年齢の女性では第一選択としない（ガイドライン）。使う場合は葉酸の併用と避妊の確認' },
+        { 条件: '授乳中',       種類: '注意',     点: -15, 理由: '母乳に移行する。母乳への移行の程度と赤ちゃんの体からの抜けやすさをふまえて個別に判断（ガイドライン）' },
+        { 条件: '肝臓の病気',   種類: '注意',     点: -20, 理由: '肝機能障害を起こすことがある。重い肝障害では禁忌' },
+        { 条件: '肥満',         種類: '注意',     点: -10, 理由: '体重が増えやすい薬のため' },
+        { 条件: '小児',         種類: '注意',     点: -15, 理由: '小児では、複数の研究をまとめた解析で有効性が否定されている。使うのは、ほかの薬が効かず脳波にてんかん波がある場合などに限る（ガイドライン）' },
+        { 条件: '高齢',         種類: '注意',     点: -5,  理由: '高齢者では眠気・ふるえ・ふらつきに注意' },
+        { 条件: '体重増加',     種類: '減点',     点: -20, 理由: '体重増加が気になるため（体重が増えやすい）' },
+        { 条件: '眠気',         種類: '減点',     点: -5,  理由: '眠気が気になるため（眠気を起こすことがある）' },
+        { 条件: 'だるさ',       種類: '減点',     点: -5,  理由: 'だるさが気になるため' },
+      ],
+    },
+    {
+      id: 'propranolol',
+      名前: 'プロプラノロール', 商品名: 'インデラル',
+      分類: 'β遮断薬（飲み薬）',
+      推奨の強さ: '強い', グレード: 'A', 副作用の頻度: 'まれ〜時々', グループ: 1,
+      基本点: 70,
+      用量: '1日 20〜60mg（20〜30mg から始めて、効果不十分なら 60mg まで増量）',
+      保険: { 区分: '適用', 説明: '保険適用（片頭痛発作の発症抑制。2013年に適用追加）' },
+      副作用: '脈が遅くなる、血圧が下がる、だるさ・疲れやすさ、めまい、手足の冷え、気管支けいれん（喘息の人）、心不全や気分の落ち込みが出ることがある',
+      補足: [
+        '第一選択薬の1つ。20〜30mg/日から始め、効果不十分なら 60mg/日まで増量（ガイドライン）',
+        '高血圧や冠動脈疾患をいっしょに治療できる利点がある。喘息など禁忌となる持病がなければ積極的に使え、妊婦にも比較的安全に使える（ガイドライン）',
+        'マクサルト（リザトリプタン）との併用は禁忌（マクサルトの血中濃度が上がる：ガイドライン）',
+        '心不全や気分の落ち込みが出ることがあるため、注意深く観察する（ガイドライン）',
+        '急にやめると脈が速くなるなどの反動が出ることがあるため、やめるときは徐々に減らす',
+        '妊娠中・妊娠の可能性があるときにも使える予防薬（院内方針）',
+      ],
+      抗CGRP抗体: false,
+      既存の飲み薬の予防薬: true,
+      調整: [
+        { 条件: '高血圧',       種類: '加点',     点: 20,  理由: '高血圧をいっしょに治療できるため（ガイドライン）' },
+        { 条件: '喘息',         種類: '禁忌',              理由: '喘息ではβ遮断薬は禁忌（気管支けいれんを起こすおそれ：院内方針・ガイドライン）' },
+        { 条件: '徐脈',         種類: '注意',     点: -25, 理由: '脈がさらに遅くなる（院内方針：禁忌ではなく減点で扱う）。高度の徐脈・房室ブロックでは使わない' },
+        { 条件: '低血圧',       種類: '注意',     点: -25, 理由: '血圧がさらに下がる（院内方針：禁忌ではなく減点で扱う。添付文書には低血圧症は禁忌との記載がある）' },
+        { 条件: '心臓の病気',   種類: '注意',     点: -15, 理由: '心不全・房室ブロック・高度の徐脈などでは使えない。一方、狭心症などの冠動脈疾患ではいっしょに治療できる利点がある（ガイドライン）。病気の種類で判断' },
+        { 条件: 'うつ',         種類: '注意',     点: -5,  理由: '副作用として気分の落ち込みが出ることがあり、注意深い観察が必要（ガイドライン）' },
+        { 条件: '妊娠中',       種類: '強い注意', 点: -25, 理由: '妊娠中は予防薬を使わないほうが望ましいが、必要な場合に使える薬（院内方針・ガイドライン）。妊娠中期以降は胎児の発育不全の可能性があり、分娩直前まで使うと赤ちゃんの観察が必要' },
+        { 条件: '妊娠の可能性', 種類: '強い注意', 点: -25, 理由: '妊娠中は予防薬を使わないほうが望ましいが、必要な場合に使える薬（院内方針・ガイドライン）' },
+        { 条件: '妊娠希望',     種類: '注意',     点: -5,  理由: '妊娠してからも、必要なら続けられる薬（院内方針・ガイドライン）。妊娠がわかったら、続けるかどうかを見直す' },
+        { 条件: '妊娠可能年齢', 種類: '注記',     点: 0,   理由: '妊娠中に予防薬が必要な場合の選択肢に挙げられている薬（ガイドライン）' },
+        { 条件: '授乳中',       種類: '注意',     点: -10, 理由: '母乳を続けながら使える予防薬として欧米のガイドラインで挙げられている（β遮断薬）。減点は小さくしている（院長確認）' },
+        { 条件: '小児',         種類: '注記',     点: 0,   理由: '小児の選択肢の1つ（20〜30mg から少量で開始：ガイドライン）' },
+        { 条件: '高齢',         種類: '注意',     点: -5,  理由: '高齢者では徐脈・低血圧・ふらつきに注意' },
+        { 条件: 'だるさ',       種類: '減点',     点: -15, 理由: 'だるさが気になるため（だるさ・疲れやすさを起こしやすい）' },
+        { 条件: 'めまい',       種類: '減点',     点: -10, 理由: 'めまいが気になるため（血圧低下によるふらつき）' },
+        { 条件: '体重増加',     種類: '減点',     点: -5,  理由: '体重増加が気になるため（軽い体重増加の報告）' },
+      ],
+    },
+    {
+      id: 'amitriptyline',
+      名前: 'アミトリプチリン', 商品名: 'トリプタノール',
+      分類: '三環系抗うつ薬（飲み薬）',
+      推奨の強さ: '強い', グレード: 'A', 副作用の頻度: '頻繁', グループ: 1,
+      基本点: 70,
+      用量: '1日 10〜60mg（5〜10mg を寝る前から始めて、効果を見ながら増量）',
+      保険: { 区分: '審査上可', 説明: '片頭痛への保険適用はないが、厚生労働省の通知により保険診療での適応外使用が認められている（ガイドライン表1の＊）' },
+      副作用: '口の渇き、便秘、尿が出にくい、眼圧上昇、脈が速くなる（抗コリン作用）、眠気、ふらつき（抗ヒスタミン作用）、体重増加',
+      補足: [
+        '最もよく検討されている予防薬の1つ。5〜10mg/日から始めて、効果を確認しながら増量（ガイドライン）',
+        'うつ病の治療には多い量が必要になり、副作用が増えることがある。うつは SSRI/SNRI で治療し、片頭痛には別の薬を使う方法もある（ガイドライン）',
+        '妊娠中に使う場合は必要最低量（30mg/日以下）とし、分娩2〜3週間前に中止することが望ましい（ガイドライン）',
+        '妊娠中・妊娠の可能性があるときにも使える予防薬（院内方針）',
+        '閉塞隅角緑内障と尿閉では使わない。開放隅角緑内障・口の渇きがあるときは減点して慎重に（院内方針）。前立腺肥大だけ（尿閉なし）のときは減点にしている（要確認）',
+        'MAO阻害薬との併用は禁忌',
+        '24歳以下では抗うつ薬による自殺念慮のリスク増加の報告がある（添付文書・要確認）',
+        'エビデンスの確実性は、ガイドラインの予防薬の表（表1）の A を表示している（CQ II-3-10 の推奨文には B と書かれている）',
+      ],
+      抗CGRP抗体: false,
+      既存の飲み薬の予防薬: true,
+      調整: [
+        { 条件: 'うつ',         種類: '加点',     点: 15,  理由: 'うつがある人で選びやすい薬のため（共存症も考えて薬を選ぶ：ガイドライン）。片頭痛予防の量では、うつの治療には足りないことが多い' },
+        { 条件: '不眠',         種類: '加点',     点: 15,  理由: '不眠を伴う片頭痛では、眠気の出る三環系抗うつ薬を検討（ガイドライン）' },
+        { 条件: '緑内障_閉塞隅角', 種類: '禁忌',            理由: '閉塞隅角緑内障があるため（眼圧を上げて発作を起こすおそれ：院内方針）' },
+        { 条件: '緑内障_種類不明', 種類: '強い注意', 点: -30, 理由: '緑内障の種類がわからないため。閉塞隅角なら使えないので、眼科に種類を確認する（院長確認）' },
+        { 条件: '緑内障_開放隅角', 種類: '注意',   点: -15, 理由: '開放隅角緑内障があるため（眼圧上昇に注意。禁忌ではなく減点：院内方針）' },
+        { 条件: '尿閉',         種類: '禁忌',              理由: '尿閉があるため（尿がさらに出なくなるおそれ：院内方針）' },
+        { 条件: '前立腺肥大',   種類: '注意',     点: -15, 理由: '前立腺肥大があるため（尿が出にくくなることがある。尿閉があれば使わない）（要確認）' },
+        { 条件: '心臓の病気',   種類: '注意',     点: -20, 理由: '脈が速くなる・不整脈・QT延長・立ちくらみを起こしやすい。心筋梗塞の回復初期は禁忌' },
+        { 条件: 'てんかん',     種類: '注意',     点: -10, 理由: 'けいれんを起こしやすくすることがある' },
+        { 条件: '低血圧',       種類: '注意',     点: -10, 理由: '立ちくらみ（起立性低血圧）を起こしやすい' },
+        { 条件: '肝臓の病気',   種類: '注意',     点: -5,  理由: '肝臓で分解される薬のため慎重に' },
+        { 条件: '肥満',         種類: '注意',     点: -10, 理由: '太りすぎの人では、体重が増えやすい三環系抗うつ薬を避ける（ガイドライン）' },
+        { 条件: '高齢',         種類: '注意',     点: -15, 理由: '高齢者では便秘・口の渇き・尿閉・ふらつき・転倒・せん妄に注意。少量から' },
+        { 条件: '若年',         種類: '注意',     点: -5,  理由: '24歳以下では抗うつ薬による自殺念慮のリスク増加の報告（添付文書・要確認）' },
+        { 条件: '妊娠中',       種類: '強い注意', 点: -25, 理由: '妊娠中は予防薬を使わないほうが望ましいが、必要な場合に使える薬（院内方針・ガイドライン）。少量（30mg/日以下）とし、分娩2〜3週間前に中止が望ましい' },
+        { 条件: '妊娠の可能性', 種類: '強い注意', 点: -25, 理由: '妊娠中は予防薬を使わないほうが望ましいが、必要な場合に使える薬（院内方針・ガイドライン）。使うなら少量で' },
+        { 条件: '妊娠希望',     種類: '注意',     点: -5,  理由: '妊娠してからも、少量なら必要に応じて続けられる薬（院内方針・ガイドライン）。妊娠がわかったら、続けるかどうかを見直す' },
+        { 条件: '妊娠可能年齢', 種類: '注記',     点: 0,   理由: '妊娠中に予防薬が必要な場合の選択肢に挙げられている薬（少量：ガイドライン）' },
+        { 条件: '授乳中',       種類: '注意',     点: -10, 理由: '母乳を続けながら使える予防薬として欧米のガイドラインで挙げられている。減点は小さくしている（院長確認）。赤ちゃんの眠気や、飲みが悪くならないかに注意する' },
+        { 条件: '小児',         種類: '注記',     点: 0,   理由: '小児の選択肢の1つ（少量から開始：ガイドライン）' },
+        { 条件: '眠気',         種類: '減点',     点: -20, 理由: '眠気が気になるため（眠気を起こしやすい）' },
+        { 条件: '体重増加',     種類: '減点',     点: -20, 理由: '体重増加が気になるため（体重が増えやすい）' },
+        { 条件: 'めまい',       種類: '減点',     点: -10, 理由: 'めまいが気になるため（ふらつき・立ちくらみ）' },
+        { 条件: '口の渇き',     種類: '減点',     点: -10, 理由: '口の渇きが気になるため（口の渇きを起こしやすい：院内方針）' },
+        { 条件: 'だるさ',       種類: '減点',     点: -5,  理由: 'だるさが気になるため（だるさの報告）' },
+      ],
+    },
+
+    // ===== CGRP受容体拮抗薬（飲み薬。2021年のガイドラインの後に国内で発売） =====
+    {
+      id: 'atogepant',
+      名前: 'アトゲパント', 商品名: 'アクイプタ',
+      分類: 'CGRP受容体拮抗薬（飲み薬）',
+      推奨の強さ: '', グレード: 'A', 副作用の頻度: 'まれ', グループ: 1,   // 表1では † つき（2021年の時点で国内未発売）。推奨の強さと用量は表1では空欄
+      基本点: 70,
+      用量: '60mg を1日1回（重い腎機能障害や、併用する薬によっては 10mg または 30mg に減量）',
+      保険: { 区分: '条件あり', 説明: '保険適用（片頭痛発作の発症抑制。2026年に発売）。対象は、発作が月に複数回以上あるか慢性片頭痛で、薬を使わない方法や急性期治療を行っても生活に支障がある人（添付文書）。開始前の月の片頭痛日数と、3か月後の評価をレセプトに書く（要確認）。薬の値段が高い。' },
+      副作用: '便秘、吐き気、食欲低下、眠気、体重減少、肝機能の数値の上昇。まれに過敏症（数日たってから出ることもある）',
+      補足: [
+        '2021年のガイドラインの表1では、国内未発売の薬として載っている（エビデンスの確実性A・薬効 group 1）。その後、国内で承認・発売された。日本頭痛学会の暫定ガイドラインにも追加されている（要確認）',
+        '妊娠希望のとき：妊娠がわかる直前まで内服してよい（院内方針）。飲み薬で、やめると2〜4日ほどで体から抜ける（半減期からの計算）。月経が遅れたら早めに妊娠検査をして、妊娠がわかったら中止する',
+        '妊娠中の人でのデータはまだ少ない。添付文書は「有益性が危険性を上回る場合のみ」。「妊娠がわかるまで続けてよい」と書いた添付文書や学会の指針は見つかっていない。海外には、妊娠を考える人では妊娠の数日前までに中止するよう勧める指針もある（要確認）',
+        '臨床試験は18歳以上が対象で、15〜17歳のデータはない（院内方針では15歳以上を成人として扱う。要確認）',
+        '続けて飲んでも、薬の使いすぎによる頭痛（MOH）を起こさないことがわかっている（ガイドライン）',
+        '重い肝機能障害では使わないことが望ましい。重い腎機能障害・末期腎不全では 10mg に減量（添付文書・要確認）',
+        '強いCYP3A阻害薬（イトリゾール（イトラコナゾール）、クラリス（クラリスロマイシン）など）と併用するときは 10mg、OATP阻害薬（ネオーラル（シクロスポリン）など）と併用するときは 30mg に減量（添付文書）',
+        '効果の判定は3か月を目安にし、改善がなければ中止を考える（添付文書）',
+        '抗CGRP抗体（注射）と予防の目的でいっしょに使うことは、標準の治療としては勧められていない（日本頭痛学会・要確認）',
+        '発売から1年間（2027年4月末まで）は、1回に14日分までしか処方できない（要確認）',
+        '用量・注意・保険の扱いは添付文書などにもとづく（2021年のガイドラインには書かれていない）。添付文書の原本は直接開けず、転載された内容で確認した（要確認）。処方の前に最新の添付文書を確認する',
+      ],
+      抗CGRP抗体: false,
+      既存の飲み薬の予防薬: false,
+      調整: [
+        { 条件: '注射が苦手',     種類: '加点',     点: 5,   理由: '飲み薬のため（注射が苦手な人でも使えるCGRP関連の薬）' },
+        { 条件: '費用をおさえたい', 種類: '減点',   点: -25, 理由: '費用をおさえたいため（薬の値段が高い。3割負担で月に約1万3千円・要確認）' },
+        { 条件: '妊娠中',         種類: '禁忌',              理由: '妊娠中は使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。妊娠中の人でのデータは少ない' },
+        { 条件: '妊娠の可能性',   種類: '禁忌',              理由: '妊娠の可能性があるときは使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。妊娠中の人でのデータは少ない' },
+        { 条件: '妊娠希望',       種類: '注意',     点: -10, 理由: '妊娠希望でも使える。妊娠がわかる直前まで内服してよい（院内方針）。月経が遅れたら早めに妊娠検査をして、妊娠がわかったら中止する' },
+        { 条件: '妊娠可能年齢',   種類: '注記',     点: 0,   理由: '妊娠を考えるようになっても、妊娠がわかる直前まで内服してよい（院内方針）。飲み薬で、やめると2〜4日ほどで体から抜ける' },
+        { 条件: '授乳中',         種類: '注意',     点: -15, 理由: '母乳への移行はごくわずかとされるが、授乳中の使用経験は少ない。添付文書では授乳を続けるか中止するかを検討する（要確認）' },
+        { 条件: '小児',           種類: '禁忌',              理由: '15歳未満には使わない（院内方針：15歳以上を薬の上では成人として扱う）。添付文書では成人が対象で、小児の臨床試験は行われていない' },
+        { 条件: '肝臓の病気',     種類: '注意',     点: -10, 理由: '重い肝機能障害では使わないことが望ましい（添付文書・要確認）' },
+        { 条件: '腎臓の病気',     種類: '注意',     点: -5,  理由: '重い腎機能障害・末期腎不全では 10mg に減量する（添付文書・要確認）' },
+        { 条件: '心臓の病気',     種類: '注意',     点: -10, 理由: '心臓・血管の病気（狭心症・心筋梗塞・脳卒中など）がある人では慎重に。同じなかまのナルティーク（リメゲパント）について、日本頭痛学会の暫定ガイドラインが慎重に使うとしているため。この薬そのものについての記載は確認できていない（要確認）' },
+        { 条件: '高齢',           種類: '注意',     点: -5,  理由: '高齢者での使用経験が少ない（要確認）' },
+        { 条件: '眠気',           種類: '減点',     点: -5,  理由: '眠気が気になるため（眠気が出ることがある）' },
+      ],
+    },
+    {
+      id: 'rimegepant',
+      名前: 'リメゲパント', 商品名: 'ナルティーク',
+      分類: 'CGRP受容体拮抗薬（飲み薬・口の中で溶ける錠剤）',
+      推奨の強さ: '', グレード: 'A', 副作用の頻度: 'まれ', グループ: 1,   // 表1では † つき（2021年の時点で国内未発売）。推奨の強さと用量は表1では空欄
+      基本点: 70,
+      用量: '75mg を1日おき（隔日）に1回。1日に飲めるのは 75mg（1錠）まで',
+      保険: { 区分: '条件あり', 説明: '保険適用（片頭痛発作の急性期治療と発症抑制。2025年に発売）。予防の対象は、発作が月に複数回以上あるか慢性片頭痛で、薬を使わない方法や急性期治療を行っても生活に支障がある人（添付文書）。開始前の月の片頭痛日数と、3か月後の評価をレセプトに書く（要確認）。薬の値段が高い。' },
+      副作用: '便秘、吐き気、めまい、眠気。まれに過敏症（数日たってから出ることもある）',
+      補足: [
+        '2021年のガイドラインの表1では、国内未発売の薬として載っている（エビデンスの確実性A・薬効 group 1）。その後、国内で承認・発売された。日本頭痛学会の暫定ガイドラインにも追加されている（要確認）',
+        '発作のときの薬（急性期治療）としても使える。ただし1日に飲めるのは1錠までで、予防で飲んだ日は、発作が出ても追加では飲めない（添付文書）',
+        '妊娠希望のとき：妊娠がわかる直前まで内服してよい（院内方針）。飲み薬で、やめると2〜4日ほどで体から抜ける（半減期からの計算）。月経が遅れたら早めに妊娠検査をして、妊娠がわかったら中止する',
+        '妊娠中の人でのデータはまだ少ない。添付文書は「有益性が危険性を上回る場合のみ」。「妊娠がわかるまで続けてよい」と書いた添付文書や学会の指針は見つかっていない。海外には、妊娠を考える人では妊娠の数日前までに中止するよう勧める指針もある（要確認）',
+        '臨床試験は18歳以上が対象で、15〜17歳のデータはない（院内方針では15歳以上を成人として扱う。要確認）',
+        '続けて飲んでも、薬の使いすぎによる頭痛（MOH）を起こさないことがわかっている（ガイドライン）',
+        '重い肝機能障害・末期腎不全では使うのを避けることが望ましい（添付文書・要確認）',
+        '強いCYP3A4阻害薬（イトリゾール（イトラコナゾール）、クラリス（クラリスロマイシン）など）や、CYP3A4を強める薬（リファジン（リファンピシン）など）との併用は避けることが望ましい。P糖たんぱくを阻害する薬（ワソラン（ベラパミル）、ネオーラル（シクロスポリン）など）との併用は注意（添付文書）',
+        '効果の判定は3か月を目安にし、改善がなければ中止を考える（添付文書）',
+        '抗CGRP抗体（注射）と予防の目的でいっしょに使うことは、標準の治療としては勧められていない（日本頭痛学会・要確認）',
+        '用量・注意・保険の扱いは添付文書などにもとづく（2021年のガイドラインには書かれていない）。添付文書の原本は直接開けず、転載された内容で確認した（要確認）。処方の前に最新の添付文書を確認する',
+      ],
+      抗CGRP抗体: false,
+      既存の飲み薬の予防薬: false,
+      調整: [
+        { 条件: '注射が苦手',     種類: '加点',     点: 5,   理由: '飲み薬のため（注射が苦手な人でも使えるCGRP関連の薬）' },
+        { 条件: '費用をおさえたい', 種類: '減点',   点: -25, 理由: '費用をおさえたいため（薬の値段が高い。3割負担で月に約1万3千円・要確認）' },
+        { 条件: '妊娠中',         種類: '禁忌',              理由: '妊娠中は使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。妊娠中の人でのデータは少ない' },
+        { 条件: '妊娠の可能性',   種類: '禁忌',              理由: '妊娠の可能性があるときは使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。妊娠中の人でのデータは少ない' },
+        { 条件: '妊娠希望',       種類: '注意',     点: -10, 理由: '妊娠希望でも使える。妊娠がわかる直前まで内服してよい（院内方針）。月経が遅れたら早めに妊娠検査をして、妊娠がわかったら中止する' },
+        { 条件: '妊娠可能年齢',   種類: '注記',     点: 0,   理由: '妊娠を考えるようになっても、妊娠がわかる直前まで内服してよい（院内方針）。飲み薬で、やめると2〜4日ほどで体から抜ける' },
+        { 条件: '授乳中',         種類: '注意',     点: -15, 理由: '母乳への移行はごくわずかとされるが、授乳中の使用経験は少ない。添付文書では授乳を続けるか中止するかを検討する（要確認）' },
+        { 条件: '小児',           種類: '禁忌',              理由: '15歳未満には使わない（院内方針：15歳以上を薬の上では成人として扱う）。添付文書では成人が対象で、小児の臨床試験は行われていない' },
+        { 条件: '肝臓の病気',     種類: '注意',     点: -10, 理由: '重い肝機能障害では使うのを避けることが望ましい（添付文書・要確認）' },
+        { 条件: '腎臓の病気',     種類: '注意',     点: -5,  理由: '末期腎不全では使うのを避けることが望ましい（添付文書・要確認）' },
+        { 条件: '心臓の病気',     種類: '注意',     点: -10, 理由: '心臓・血管の病気（狭心症・心筋梗塞・脳卒中など）がある人では慎重に（日本頭痛学会の暫定ガイドライン・要確認）' },
+        { 条件: '高齢',           種類: '注意',     点: -5,  理由: '高齢者での使用経験が少ない（要確認）' },
+      ],
+    },
+
+    // ===== 飲み薬（そのほか） =====
+    {
+      id: 'lomerizine',
+      名前: 'ロメリジン', 商品名: 'ミグシス',
+      分類: 'カルシウム拮抗薬（飲み薬）',
+      推奨の強さ: '弱い', グレード: 'B', 副作用の頻度: 'まれ', グループ: 2,
+      基本点: 50,
+      用量: '1日 10〜20mg（10mg から始めて、最大 20mg まで増量できる）',
+      保険: { 区分: '適用', 説明: '保険適用（片頭痛）' },
+      副作用: '眠気、めまい・ふらつき、口の渇き、胃の不快感。気分の落ち込み・パーキンソン症状に注意（臨床試験では偽薬と同じ程度）',
+      補足: [
+        '安全性が高く、十分な効果が得られるまで増量できる薬（ガイドライン）。根拠の質は低いものの重い副作用の心配がほとんどなく、かかりつけ医などの一般の診療では第一選択薬として考えてもよいとされる（専門家の意見：ガイドライン）',
+        '気分の落ち込み・パーキンソン症状に注意が必要（ガイドライン）',
+        '頭蓋内出血（またはその疑い）、脳梗塞の急性期では禁忌（添付文書・要確認）',
+        '効果の判定には2〜3か月かかることがある',
+        '小児・思春期でも選択肢の1つ（10mg/日から開始：ガイドライン）',
+      ],
+      抗CGRP抗体: false,
+      既存の飲み薬の予防薬: true,
+      調整: [
+        { 条件: 'うつ',         種類: '注意',     点: -5,  理由: '気分の落ち込みに注意が必要とされる（ガイドライン。臨床試験では偽薬と同じ程度）' },
+        { 条件: '妊娠中',       種類: '禁忌',              理由: '妊娠中は使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。Ca拮抗薬は妊娠初期は禁忌（ガイドライン）' },
+        { 条件: '妊娠の可能性', 種類: '禁忌',              理由: '妊娠の可能性があるときは使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。Ca拮抗薬は妊娠初期は禁忌（ガイドライン）' },
+        { 条件: '妊娠希望',     種類: '強い注意', 点: -30, 理由: '妊娠初期は禁忌のため、妊娠がわかった時点で中止が必要。妊娠希望のときは避けることが望ましい（要確認）' },
+        { 条件: '妊娠可能年齢', 種類: '注意',     点: -5,  理由: '妊娠がわかった時点で中止が必要な薬（妊娠初期は禁忌）' },
+        { 条件: '授乳中',       種類: '注意',     点: -20, 理由: '添付文書では授乳を避けることとされている（減点の大きさは院長確認）' },
+        { 条件: '小児',         種類: '注記',     点: 0,   理由: '小児の選択肢の1つ（10mg/日から少量で開始：ガイドライン）' },
+        { 条件: '高齢',         種類: '注意',     点: -5,  理由: '高齢者ではふらつき・転倒・パーキンソン症状に注意' },
+        { 条件: '眠気',         種類: '減点',     点: -15, 理由: '眠気が気になるため（眠気を起こすことがある）' },
+        { 条件: 'めまい',       種類: '減点',     点: -10, 理由: 'めまいが気になるため（めまい・ふらつきを起こすことがある）' },
+      ],
+    },
+    {
+      id: 'candesartan',
+      名前: 'カンデサルタン', 商品名: 'ブロプレス',
+      分類: 'ARB（血圧の薬・飲み薬）',
+      推奨の強さ: '弱い', グレード: 'B', 副作用の頻度: 'まれ', グループ: 2,
+      基本点: 50,
+      用量: '1日 8〜12mg（8mg を推奨。増量が必要なら 12mg まで）',
+      保険: { 区分: '適用外', 説明: '片頭痛には保険適用外（ガイドライン表1の＊＊）。高血圧の治療としては保険適用（8〜12mg）' },
+      副作用: '血圧低下によるめまい・立ちくらみ、高カリウム血症、腎機能の悪化、まれに血管浮腫。妊娠中期以降は胎児の血のめぐりに悪い影響（妊娠中は禁忌）',
+      補足: [
+        '高血圧がある片頭痛の予防に有効。8mg/日を推奨し、増量が必要なら 12mg まで（ガイドライン）',
+        '高血圧がない人に片頭痛の目的で使うと適応外使用になる（説明と同意の扱いは要確認）',
+        'リーマス（炭酸リチウム）を併用する場合はリチウム中毒に注意（ガイドライン）',
+        'ラジレス（アリスキレン）との併用は糖尿病の人では禁忌',
+        '血液検査でカリウム・腎機能を確認する',
+      ],
+      抗CGRP抗体: false,
+      既存の飲み薬の予防薬: false,
+      調整: [
+        { 条件: '高血圧',       種類: '加点',     点: 25,  理由: '高血圧がある片頭痛の予防に有効（ガイドライン）。高血圧の治療として保険で処方できる' },
+        { 条件: '低血圧',       種類: '注意',     点: -25, 理由: '血圧がさらに下がるため' },
+        { 条件: '腎臓の病気',   種類: '注意',     点: -15, 理由: '腎機能の悪化・高カリウム血症に注意。両側の腎動脈狭窄では原則使わない' },
+        { 条件: '妊娠中',       種類: '禁忌',              理由: '妊娠中は使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。妊娠中期以降は胎児への悪い影響の報告があり、添付文書でも妊婦は禁忌' },
+        { 条件: '妊娠の可能性', 種類: '禁忌',              理由: '妊娠の可能性があるときは使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。添付文書でも禁忌' },
+        { 条件: '妊娠希望',     種類: '禁忌',              理由: '妊娠を希望している人には使わない（院内方針）。妊娠がわかってからの中止では遅れるおそれがある' },
+        { 条件: '妊娠可能年齢', 種類: '注意',     点: -10, 理由: '妊娠がわかった時点で中止が必要な薬（妊娠中は禁忌）' },
+        { 条件: '授乳中',       種類: '注意',     点: -20, 理由: '添付文書では授乳を避けることとされている（減点の大きさは院長確認）' },
+        { 条件: '小児',         種類: '注意',     点: -10, 理由: '小児の予防薬としてガイドラインに挙げられていない' },
+        { 条件: '高齢',         種類: '注意',     点: -5,  理由: '高齢者では血圧の下がりすぎに注意' },
+        { 条件: 'めまい',       種類: '減点',     点: -10, 理由: 'めまいが気になるため（血圧低下によるふらつき）' },
+      ],
+    },
+
+    // ===== 上乗せで使う飲み薬（保険適用外） =====
+    {
+      id: 'topiramate',
+      名前: 'トピラマート', 商品名: 'トピナ',
+      分類: '抗てんかん薬（飲み薬・セレニカ（バルプロ酸）に上乗せ）',
+      推奨の強さ: '強い', グレード: 'A', 副作用の頻度: '時々〜頻繁', グループ: 1,
+      基本点: 70,
+      用量: '1日 50〜200mg（少量から始めて、ゆっくり増やす）',
+      保険: { 区分: '適用外', 説明: '片頭痛には保険適用外（ガイドライン表1の＊＊）。当院では、セレニカ（バルプロ酸）を処方したうえで、上乗せとして処方する（院内方針）' },
+      副作用: '手足のしびれ感、体重減少、食欲低下、汗が出にくい、眠気、ことばが出にくい・集中しにくい、腎結石、まれに急な目の痛み・見えにくさ（薬による閉塞隅角緑内障）。妊娠中の使用で赤ちゃんの先天異常のリスク',
+      補足: [
+        '当院では、セレニカ（バルプロ酸）を処方したうえで上乗せして処方する（院内方針 2026-12-02）。セレニカ（バルプロ酸）が使えない人・続けられなかった人には使えない',
+        '海外の多くのガイドラインで第一選択薬の1つとされる、根拠のしっかりした予防薬（ガイドライン）。国内では片頭痛に保険適用がない',
+        '太りすぎの人では体重が増えにくいこの薬を検討し、やせすぎの人では控える（ガイドライン）',
+        '妊婦または妊娠を希望している女性には使わない。先天異常のリスクが増える可能性があり、特に妊娠初期は避ける（ガイドライン）',
+        'トリプタノール（アミトリプチリン）の血中濃度を上げるため、併用するときは注意（ガイドライン）',
+        '眠気・ことばの出にくさ・腎結石・閉塞隅角緑内障などは添付文書などにもとづく記載（要確認）',
+      ],
+      抗CGRP抗体: false,
+      既存の飲み薬の予防薬: false,
+      // セレニカ（バルプロ酸）に上乗せして使う薬（院内方針）。意味は一番上の説明の「上乗せで使う薬」を見てください
+      上乗せ: { 元の薬: 'valproate', 元の薬がまだのときの点: -30 },
+      調整: [
+        { 条件: '肥満',         種類: '加点',     点: 10,  理由: '太りすぎの人では、体重が増えにくいこの薬を検討（ガイドライン）' },
+        { 条件: '体重増加',     種類: '加点',     点: 10,  理由: '体重増加が気になるため（体重が増えにくく、減ることがある）' },
+        { 条件: 'てんかん',     種類: '加点',     点: 10,  理由: 'てんかんの治療にも使われる薬のため' },
+        { 条件: '妊娠中',       種類: '禁忌',              理由: '妊娠中は使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。先天異常のリスクが増える可能性（ガイドライン）' },
+        { 条件: '妊娠の可能性', 種類: '禁忌',              理由: '妊娠の可能性があるときは使わない（院内方針：妊娠中に使える予防薬はトリプタノール（アミトリプチリン）とインデラル（プロプラノロール）のみ）。先天異常のリスクが増える可能性（ガイドライン）' },
+        { 条件: '妊娠希望',     種類: '禁忌',              理由: '妊娠を希望している女性には、先天異常を起こすおそれのある薬は使わない（ガイドライン）' },
+        { 条件: '妊娠可能年齢', 種類: '注意',     点: -15, 理由: '先天異常のリスクが増える可能性があり、特に妊娠初期は避ける薬（ガイドライン）。避妊の確認が必要（要確認）' },
+        { 条件: '授乳中',       種類: '強い注意', 点: -30, 理由: '母乳に多く移行する薬（赤ちゃんが受け取る量が母親の量の10%を超えるという報告がある）。ガイドラインは、母乳への移行が多い抗てんかん薬は授乳中は避けるとしている（この薬の名前は挙がっておらず、当てはめによる判断）。赤ちゃんをよく観察すれば授乳できるとする海外の総説もある。使うときは赤ちゃんの下痢・眠気・飲み・体重に注意（要確認）' },
+        { 条件: '腎臓の病気',   種類: '注意',     点: -10, 理由: '腎結石を起こすことがあり、腎臓から出ていく薬のため（添付文書など・要確認）' },
+        { 条件: '緑内障_閉塞隅角', 種類: '注意',   点: -15, 理由: 'まれに薬による閉塞隅角緑内障を起こす報告があるため（添付文書など・要確認）' },
+        { 条件: '緑内障_種類不明', 種類: '注意',   点: -10, 理由: 'まれに薬による閉塞隅角緑内障を起こす報告があるため、緑内障の種類を眼科に確認する（要確認）' },
+        { 条件: 'うつ',         種類: '注意',     点: -5,  理由: '気分の落ち込みなどが出ることがあるため（添付文書など・要確認）' },
+        { 条件: '小児',         種類: '注意',     点: -10, 理由: 'ガイドラインでは小児の選択肢の1つ（保険適用外。少量から。汗が出にくい・食欲低下に注意）。ただし小児の予防薬は1種類で使うのが原則とされ、上乗せの方針を15歳未満にもあてはめるかは要確認' },
+        { 条件: '高齢',         種類: '注意',     点: -5,  理由: '高齢者では眠気・ふらつき・もの忘れに注意' },
+        { 条件: '眠気',         種類: '減点',     点: -10, 理由: '眠気が気になるため（眠気を起こすことがある）' },
+        { 条件: 'めまい',       種類: '減点',     点: -5,  理由: 'めまいが気になるため（ふらつきを起こすことがある）' },
+        { 条件: 'だるさ',       種類: '減点',     点: -5,  理由: 'だるさが気になるため' },
+      ],
+    },
+
+    // ===== 漢方 =====
+    {
+      id: 'goshuyuto',
+      名前: '呉茱萸湯', 商品名: '',   // 漢方は商品名を空にして、名前だけを表示する（製品の例は補足に書く）
+      分類: '漢方薬（飲み薬）',
+      推奨の強さ: '', グレード: '', 副作用の頻度: '', グループ: '',   // 予防薬の表1・表2には入っていないため空欄
+      推奨度の注記: '予防薬の表にはない。漢方薬の項（CQ I-14）で弱い推奨・エビデンスB',   // 推奨度が空欄の薬で、かわりにカードへ表示する文章
+      基本点: 40,   // 予防薬の表にないため B（50）より低く、試し済みの薬（−40 後）よりは上になるようにしている
+      用量: '1日 7.5g を2〜3回に分けて（製品により異なる）',
+      保険: { 区分: '適用', 説明: '保険適用の漢方製剤（効能・効果は製品ごとに確認する）' },
+      副作用: '吐き気・胃の不快感、発疹（まれ）。独特のえぐ味があり、続けにくい人もいる',
+      補足: [
+        '製品の例：ツムラ呉茱萸湯エキス顆粒、コタロー呉茱萸湯エキス細粒 など',
+        'ガイドライン2021では予防薬の表（表1・表2）には入っていない。第Ⅰ章 CQ I-14「頭痛診療において漢方薬は有効か」で、漢方薬全体として「弱い推奨／エビデンスの確実性B」とされている',
+        'この薬が効いた人だけを対象にした比較試験（頭痛の回数と鎮痛薬を飲む回数が減った）や、ミグシス（ロメリジン）との小規模な比較試験などがある（ガイドライン）',
+        '片頭痛・緊張型頭痛のどちらにも使われ、目の前兆を伴う片頭痛で有効との報告がある（ガイドライン）',
+        'ふだんは毎日飲むのが基本。発作のときには鎮痛薬やトリプタンと同じように、その時だけ飲むこともできる。ほかの鎮痛薬との併用は問題ない（ガイドライン）',
+        '当院では五苓散とあわせて使うことも多い（院長）',
+        'ガイドラインでは、まず1種類を1〜2か月試して効果を確認し、2種類以上を処方するときは副作用や飲み合わせの問題があるため漢方専門医に紹介するとされている',
+        '妊娠中：添付文書では、呉茱萸湯も五苓散も「有益性が危険性を上回る場合のみ」とされ、禁忌ではない。ガイドラインが妊産婦で注意が必要とする漢方は葛根湯と桂枝人参湯で、どちらも当てはまらない。ただし呉茱萸の成分には、動物で子宮を収縮させる作用の報告がある（要確認）',
+      ],
+      抗CGRP抗体: false,
+      既存の飲み薬の予防薬: false,
+      調整: [
+        { 条件: '妊娠中',       種類: '強い注意', 点: -20, 理由: '妊娠中も使えないわけではないため、低い点数で残している（添付文書は「有益性が危険性を上回る場合のみ」。ガイドラインが妊産婦で注意とする漢方には含まれない）。妊娠初期（4〜12週）は薬をできるだけ控える時期（ガイドライン）。流産・早産のおそれがあるときは産科と相談（要確認）' },
+        { 条件: '妊娠の可能性', 種類: '強い注意', 点: -20, 理由: '妊娠中も使えないわけではないため、低い点数で残している（添付文書は「有益性が危険性を上回る場合のみ」。ガイドラインが妊産婦で注意とする漢方には含まれない）。妊娠初期（4〜12週）は薬をできるだけ控える時期（ガイドライン）（要確認）' },
+        { 条件: '妊娠希望',     種類: '注記',     点: 0,   理由: '妊娠がわかったら、続けるかどうかを見直す（添付文書は「有益性が危険性を上回る場合のみ」）' },
+        { 条件: '授乳中',       種類: '注記',     点: 0,   理由: 'ガイドラインの漢方の項では、授乳期に特に注意すべき処方には挙げられていない' },
+      ],
+    },
+  ],
+};
+/* ===================== DATA はここまで（医師が直すのはここまで） ===================== */
+
+/* 動作確認用の例（README に載せている3パターン）。「動作確認用の例を入れる」ボタンで使います */
+const SAMPLES = {
+  1: { attacks: 4, disabling: 4, hdays: 6, severity: '中くらい', acute: 'no',  age: 52, conds: ['高血圧'],        tried: [] },
+  2: { attacks: 3, disabling: 3, hdays: 5, severity: '中くらい', acute: 'no',  age: 28, conds: ['喘息', 'うつ', '妊娠可能年齢'],  tried: [] },
+  3: { attacks: 5, disabling: 6, hdays: 8, severity: '重い',     acute: 'yes', age: 45, conds: [],              tried: ['propranolol', 'lomerizine'] },
+};
+
+/* =====================================================================================
+   ここから下はプログラム本体です（通常は直す必要はありません）
+   ===================================================================================== */
+(function () {
+  'use strict';
+
+  const $  = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  const form = $('#form');
+
+  // 文字をそのまま画面に出すための変換（記号を安全な形にする）
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // 薬の表示名：「商品名（一般名）」の形にする。商品名が空の薬（漢方など）は名前だけ
+  function drugLabel(d) { return d.商品名 ? d.商品名 + '（' + d.名前 + '）' : d.名前; }
+  function drugLabelById(id) {
+    const hit = DATA.薬.filter(function (x) { return x.id === id; })[0];
+    return hit ? drugLabel(hit) : id;
+  }
+
+  // ---------- 「試し済み」のチェック欄を薬の一覧から作る ----------
+  (function buildTriedList() {
+    const box = $('#tried-list');
+    DATA.薬.forEach(function (d) {
+      const label = document.createElement('label');
+      label.className = 'check';
+      label.innerHTML = '<input type="checkbox" data-tried="' + esc(d.id) + '">' +
+        '<span>' + esc(drugLabel(d)) + '</span>';
+      box.appendChild(label);
+    });
+  })();
+
+  // ---------- 入力を読む ----------
+  // 数字の入力を読む。空欄と、範囲の外の数字（マイナスや大きすぎる数字）は「入力なし」として扱う
+  function readNumber(id, bad) {
+    const el = $('#' + id);
+    const v = el.value.trim();
+    if (v === '') return null;
+    const n = Number(v);
+    if (!Number.isFinite(n)) return null;
+    if (n < Number(el.min) || n > Number(el.max)) {
+      const lab = $('label[for="' + id + '"]');
+      if (bad) bad.push((lab ? lab.textContent.replace(/（.*$/, '') : id) + 'は ' + el.min + '〜' + el.max + ' の数字で入力してください');
+      return null;
+    }
+    return n;
+  }
+
+  function readInputs() {
+    const conds = new Set();
+    $$('input[type=checkbox][data-cond]').forEach(function (cb) { if (cb.checked) conds.add(cb.dataset.cond); });
+    const tried = new Set();
+    $$('input[type=checkbox][data-tried]').forEach(function (cb) { if (cb.checked) tried.add(cb.dataset.tried); });
+
+    const bad = [];
+    const age = readNumber('age', bad);
+    const sevEl = form.querySelector('input[name=severity]:checked');
+    const acuteEl = form.querySelector('input[name=acute]:checked');
+
+    // 自動で付く条件
+    if (['妊娠中', '妊娠の可能性', '妊娠希望'].some(function (c) { return conds.has(c); })) conds.add('妊娠関連');
+    if (conds.has('MOH_トリプタン複合') || conds.has('MOH_単純鎮痛薬')) conds.add('鎮痛薬の使いすぎ');
+    const Y = DATA.共通.年齢の区切り;
+    if (age !== null) {
+      if (age < Y.小児) conds.add('小児');
+      if (age < Y.若年) conds.add('若年');
+      if (age >= Y.高齢) conds.add('高齢');
+    }
+
+    return {
+      conds: conds,
+      tried: tried,
+      age: age,
+      attacks: readNumber('attacks', bad),
+      disabling: readNumber('disabling', bad),
+      hdays: readNumber('hdays', bad),
+      bad: bad,
+      severity: sevEl ? sevEl.value : '',
+      acuteFail: !!(acuteEl && acuteEl.value === 'yes'),
+    };
+  }
+
+  // ---------- 薬ごとの点数を計算する ----------
+  function evaluateDrug(drug, inp) {
+    const r = {
+      drug: drug,
+      score: drug.基本点,
+      excluded: false,
+      flags: new Set(),
+      exclReasons: [],
+      reasons: [{ kind: '基本', points: drug.基本点, text: '基本点' + (drug.グレード ? '（推奨の強さ：' + (drug.推奨の強さ || '—') + '、エビデンスの確実性 ' + drug.グレード + '、薬効 group ' + drug.グループ + '）' : '（' + (drug.推奨度の注記 || 'ガイドラインの予防薬の表には入っていないため、推奨度は空欄') + '）') }],
+    };
+
+    // 当てはまったルール。同じなかまの条件（妊娠に関するチェックなど）が重なったときは、いちばん大きい減点だけを数える
+    const matched = (drug.調整 || []).filter(function (rule) { return inp.conds.has(rule.条件); });
+    const skip = [];
+    (DATA.共通.重ねて数えない条件 || []).forEach(function (group) {
+      const inGroup = matched.filter(function (rule) { return group.indexOf(rule.条件) !== -1; });
+      const bans = inGroup.filter(function (rule) { return rule.種類 === '禁忌'; });
+      const minus = inGroup.filter(function (rule) { return rule.種類 !== '禁忌' && rule.種類 !== '注記' && Number(rule.点) < 0; });
+      if (bans.length) {
+        // 禁忌に当たっているときは、禁忌の理由を1つだけ出し、同じなかまのほかのルール（減点・注記）は出さない
+        inGroup.forEach(function (rule) { if (rule !== bans[0]) skip.push(rule); });
+        return;
+      }
+      if (minus.length < 2) return;
+      let worst = minus[0];
+      minus.forEach(function (rule) { if (Number(rule.点) < Number(worst.点)) worst = rule; });
+      minus.forEach(function (rule) { if (rule !== worst) skip.push(rule); });
+    });
+
+    matched.forEach(function (rule) {
+      if (skip.indexOf(rule) !== -1) return;
+      if (rule.種類 === '禁忌') {
+        r.excluded = true;
+        r.exclReasons.push(rule.理由);
+        return;
+      }
+      const p = rule.種類 === '注記' ? 0 : (Number(rule.点) || 0);   // 注記は点を変えない
+      r.score += p;
+      r.reasons.push({ kind: rule.種類, points: p, text: rule.理由 });
+      if (rule.種類 === '注意') r.flags.add('注意');
+      if (rule.種類 === '強い注意') r.flags.add('強い注意');
+    });
+
+    if (inp.tried.has(drug.id)) {
+      const p = DATA.共通.試し済みの減点;
+      r.score += p;
+      r.flags.add('試し済み');
+      r.reasons.push({ kind: '減点', points: p, text: '既に試して効かなかった、または副作用で続けられなかったため' });
+    }
+    return r;
+  }
+
+  // ---------- 上乗せで使う薬（元の薬の結果が出てから判定する） ----------
+  function applyAddOn(results, inp) {
+    results.forEach(function (r) {
+      const add = r.drug.上乗せ;
+      if (!add) return;
+      const base = results.filter(function (x) { return x.drug.id === add.元の薬; })[0];
+      if (!base) return;
+      const baseName = drugLabel(base.drug);
+      r.flags.add('上乗せ');
+      if (base.excluded) {
+        r.excluded = true;
+        r.exclReasons.push(baseName + 'に上乗せして使う薬のため、' + baseName + 'が使えないときは使えない（院内方針）');
+        return;
+      }
+      if (!inp.tried.has(add.元の薬)) {
+        const p = Number(add.元の薬がまだのときの点) || 0;
+        r.score += p;
+        r.reasons.push({ kind: '減点', points: p, text: baseName + 'に上乗せして使う薬のため、まず' + baseName + 'から始める（院内方針）' });
+      } else {
+        r.reasons.push({ kind: '注記', points: 0, text: baseName + 'で効果が不十分なときの上乗せの候補。副作用で' + baseName + 'を続けられなかった場合は使えない（院内方針）' });
+      }
+    });
+  }
+
+  // ---------- 抗CGRP抗体の保険条件（他の薬の結果が出てから判定する） ----------
+  function applyCgrpCondition(results, inp) {
+    const C = DATA.共通.抗CGRP抗体の保険条件;
+    const orals = results.filter(function (r) { return r.drug.既存の飲み薬の予防薬; });
+    const triedOral = orals.filter(function (r) { return inp.tried.has(r.drug.id); });
+    const contraOral = orals.filter(function (r) { return r.excluded && !inp.tried.has(r.drug.id); });
+    const names = function (list) { return list.map(function (r) { return drugLabel(r.drug); }).join('、'); };
+    const daysOk = inp.hdays !== null && inp.hdays >= C.月の片頭痛日数の目安;
+
+    results.forEach(function (r) {
+      if (!r.drug.抗CGRP抗体) return;
+      // 月の頭痛日数が空欄でも、飲み薬の予防薬に「試し済み」も「使えない」もなければ、条件を満たさないことは決まっている
+      if (inp.hdays === null && (triedOral.length || contraOral.length)) {
+        r.cgrp = 'unknown';
+        r.reasons.push({ kind: '注記', points: 0, text: '「月の頭痛日数」を入力すると、保険で使う条件（月' + C.月の片頭痛日数の目安 + '日以上の片頭痛日数など）の目安を判定します' });
+        return;
+      }
+      if (daysOk && triedOral.length) {
+        r.cgrp = 'ok';
+        r.score += C.条件を満たすときの加点;
+        r.reasons.push({ kind: '加点', points: C.条件を満たすときの加点,
+          text: '月の頭痛日数が' + C.月の片頭痛日数の目安 + '日以上で、既存の飲み薬の予防薬が効かなかった・続けられなかったため（保険で使う条件の目安）。当てはまる薬：' + names(triedOral) });
+      } else if (daysOk && contraOral.length) {
+        r.cgrp = 'maybe';
+        r.score += C.禁忌で使えない薬があるときの加点;
+        r.reasons.push({ kind: '加点', points: C.禁忌で使えない薬があるときの加点,
+          text: '月の頭痛日数が' + C.月の片頭痛日数の目安 + '日以上で、既存の飲み薬の予防薬に使えないものがあるため（保険で使う条件に当たる可能性・要確認）。使えない薬：' + names(contraOral) });
+      } else {
+        r.cgrp = 'no';
+        r.flags.add('保険条件');
+        r.score += C.満たさないときの減点;
+        const why = [];
+        if (inp.hdays === null) why.push('月の頭痛日数が未入力');
+        else if (!daysOk) why.push('月の頭痛日数が' + C.月の片頭痛日数の目安 + '日未満');
+        if (!triedOral.length && !contraOral.length) why.push('次の飲み薬のどれにも、試し済み・使えないという入力がない：' + names(orals));
+        r.reasons.push({ kind: '減点', points: C.満たさないときの減点, text: '保険で使う条件を満たさない可能性があるため（' + why.join('、') + '）（要確認）' });
+      }
+    });
+  }
+
+  function clamp(n) { return Math.max(0, Math.min(100, Math.round(n))); }
+
+  // ---------- DATA の書きまちがいを調べる（医師が手で直したときのため） ----------
+  function checkData() {
+    const problems = [];
+    const KINDS = ['加点', '減点', '注意', '強い注意', '禁忌', '注記'];
+    const known = new Set($$('input[type=checkbox][data-cond]').map(function (el) { return el.dataset.cond; }));
+    ['妊娠関連', '鎮痛薬の使いすぎ', '小児', '若年', '高齢'].forEach(function (c) { known.add(c); });
+    const ids = DATA.薬.map(function (d) { return d.id; });
+    const isNum = function (v) { return typeof v === 'number' && Number.isFinite(v); };
+    const T = DATA.共通, C = T.抗CGRP抗体の保険条件;
+    if (!(isNum(T.試し済みの減点) && T.試し済みの減点 <= 0)) problems.push('共通の「試し済みの減点」がマイナスの数字ではありません（- を付けて書きます）');
+    if (!(isNum(C.満たさないときの減点) && C.満たさないときの減点 <= 0)) problems.push('共通の「抗CGRP抗体の保険条件」の「満たさないときの減点」がマイナスの数字ではありません（- を付けて書きます）');
+    ['条件を満たすときの加点', '禁忌で使えない薬があるときの加点'].forEach(function (k) {
+      if (!(isNum(C[k]) && C[k] >= 0)) problems.push('共通の「抗CGRP抗体の保険条件」の「' + k + '」がプラスの数字ではありません');
+    });
+    if (!(isNum(C.月の片頭痛日数の目安) && C.月の片頭痛日数の目安 >= 0)) problems.push('共通の「抗CGRP抗体の保険条件」の「月の片頭痛日数の目安」が数字ではありません');
+    DATA.薬.forEach(function (d) {
+      const who = drugLabel(d);
+      if (!isNum(d.基本点)) problems.push(who + '：基本点が数字ではありません');
+      if (!d.保険 || !d.保険.区分) problems.push(who + '：保険の区分がありません');
+      else if (!INSURANCE_BADGE[d.保険.区分]) problems.push(who + '：保険の区分「' + d.保険.区分 + '」は使えません（適用／条件あり／審査上可／適用外／要確認 のどれかを書きます）');
+      if (d.上乗せ && ids.indexOf(d.上乗せ.元の薬) === -1) problems.push(who + '：上乗せの「元の薬」が薬の一覧にありません');
+      if (d.上乗せ && !(isNum(d.上乗せ.元の薬がまだのときの点) && d.上乗せ.元の薬がまだのときの点 <= 0)) problems.push(who + '：上乗せの「元の薬がまだのときの点」がマイナスの数字ではありません');
+      (d.調整 || []).forEach(function (rule) {
+        const where = who + ' の「' + rule.条件 + '」のルール';
+        if (!known.has(rule.条件)) problems.push(where + '：条件の名前が一覧にありません（このルールは働きません）');
+        if (KINDS.indexOf(rule.種類) === -1) problems.push(where + '：種類「' + rule.種類 + '」は使えません');
+        else if (rule.種類 !== '禁忌' && !isNum(rule.点)) problems.push(where + '：点が数字ではありません');
+        else if (rule.種類 === '加点' && !(rule.点 > 0)) problems.push(where + '：加点なのに点がプラスではありません');
+        else if ((rule.種類 === '減点' || rule.種類 === '注意' || rule.種類 === '強い注意') && !(rule.点 < 0)) problems.push(where + '：' + rule.種類 + 'なのに点がマイナスではありません（' + (rule.点 > 0 ? 'プラスの点として足されています' : '減点が 0 になっています') + '）');
+        else if (rule.種類 === '注記' && rule.点 !== 0) problems.push(where + '：注記なのに点が 0 ではありません（注記は点を変えません。点を引くときは種類を「減点」か「注意」にします）');
+        if (!rule.理由) problems.push(where + '：理由の文章がありません');
+      });
+    });
+    return problems;
+  }
+
+  function calculate(inp) {
+    const results = DATA.薬.map(function (d) { return evaluateDrug(d, inp); });
+    applyAddOn(results, inp);
+    applyCgrpCondition(results, inp);
+    results.forEach(function (r, i) {
+      r.order = i;
+      r.score = r.excluded ? 0 : clamp(r.score);
+    });
+    // 上乗せの薬は、元の薬をまだ試していないあいだ、元の薬より高い%にしない（まず元の薬から始めるため）
+    results.forEach(function (r) {
+      const add = r.drug.上乗せ;
+      if (!add || r.excluded || inp.tried.has(add.元の薬)) return;
+      const base = results.filter(function (x) { return x.drug.id === add.元の薬; })[0];
+      if (!base || base.excluded) return;
+      r.below = base;
+      if (r.score > base.score) {
+        r.reasons.push({ kind: '減点', points: base.score - r.score, text: drugLabel(base.drug) + 'より高い%にはしないため（まず' + drugLabel(base.drug) + 'から始める：院内方針）' });
+        r.score = base.score;
+      }
+    });
+    // 並べ方：%の高い順 → 同じ%なら 注意なし → 注意 → 強い注意 の順 → それも同じなら DATA に書いた順
+    const cautionLevel = function (r) { return r.flags.has('強い注意') ? 2 : (r.flags.has('注意') ? 1 : 0); };
+    results.sort(function (a, b) {
+      if (a.excluded !== b.excluded) return a.excluded ? 1 : -1;
+      if (a.excluded && b.excluded) return a.order - b.order;   // 使えない可能性の薬どうしは、薬の一覧に書いた順
+      if (b.score !== a.score) return b.score - a.score;
+      if (cautionLevel(a) !== cautionLevel(b)) return cautionLevel(a) - cautionLevel(b);
+      return a.order - b.order;
+    });
+    // 同じ%で、上乗せの薬が元の薬より上に来たときは、元の薬のすぐ下へ移す
+    results.slice().forEach(function (r) {
+      if (!r.below) return;
+      const i = results.indexOf(r), j = results.indexOf(r.below);
+      if (i < j) { results.splice(i, 1); results.splice(results.indexOf(r.below) + 1, 0, r); }
+    });
+    return results;
+  }
+
+  // ---------- 画面の上に出す注意 ----------
+  function buildAlerts(inp) {
+    const T = DATA.共通;
+    const alerts = [];
+
+    // 鎮痛薬の使いすぎ（MOH）
+    if (inp.conds.has('鎮痛薬の使いすぎ')) {
+      const which = [];
+      if (inp.conds.has('MOH_トリプタン複合')) which.push('トリプタン・複合鎮痛薬を月' + T.MOHの目安.トリプタン複合鎮痛薬の月の使用日数 + '日以上');
+      if (inp.conds.has('MOH_単純鎮痛薬')) which.push('単純な鎮痛薬を月' + T.MOHの目安.単純鎮痛薬の月の使用日数 + '日以上');
+      let body = '薬剤の使用過多による頭痛（MOH）の可能性があります。予防薬と並行して、鎮痛薬の使い方の見直しを検討してください。（入力：' + which.join('、') + '）';
+      if (inp.hdays !== null && inp.hdays < T.慢性片頭痛の目安_月の頭痛日数) {
+        body += ' ※MOHの診断では、頭痛が月' + T.慢性片頭痛の目安_月の頭痛日数 + '日以上あることも条件になります（要確認）。';
+      }
+      alerts.push({ level: 'danger', title: '鎮痛薬の使いすぎがあります', body: body });
+    }
+
+    // 予防療法を検討する目安（ガイドライン CQ II-3-1）
+    //   1) 発作が月2回以上、または生活に支障が出る頭痛が月3日以上
+    //   2) 急性期治療薬だけでは支障が残る・使えない、または鎮痛薬の使いすぎがある
+    const need = T.予防療法の目安;
+    const a = inp.attacks, d = inp.disabling;
+    const meets = (a !== null && a >= need.月の発作回数) || (d !== null && d >= need.支障のある頭痛の月の日数);
+    const overuse = inp.conds.has('鎮痛薬の使いすぎ');
+    if (meets) {
+      alerts.push({ level: 'ok', title: '予防療法を検討する目安に当たります',
+        body: '片頭痛発作が月' + need.月の発作回数 + '回以上、または生活に支障が出る頭痛が月' + need.支障のある頭痛の月の日数 + '日以上のどちらかに当たります（ガイドラインの目安）。' });
+    } else if (inp.acuteFail || overuse) {
+      const why = [];
+      if (inp.acuteFail) why.push('急性期治療薬で十分に効かない・使えない');
+      if (overuse) why.push('鎮痛薬の使いすぎがある');
+      alerts.push({ level: 'ok', title: '予防療法を検討する場合に当たります',
+        body: '回数の目安（発作が月' + need.月の発作回数 + '回以上、または生活に支障が出る頭痛が月' + need.支障のある頭痛の月の日数 + '日以上）は満たしていない、または未入力ですが、' + why.join('、') + 'ため、予防療法の検討が勧められます（ガイドライン）。' });
+    } else if (a !== null && d !== null) {
+      let body = '予防薬が必要ない可能性があります。片頭痛発作が月' + need.月の発作回数 + '回以上、または生活に支障が出る頭痛が月' + need.支障のある頭痛の月の日数 + '日以上のどちらにも当たりません。';
+      if (inp.severity === '重い') body += ' 発作が重く寝込む場合は、医師の判断で予防療法を検討することがあります。';
+      body += ' 片麻痺性片頭痛など特殊な片頭痛は、回数が少なくても予防療法の対象です（ガイドライン）。';
+      alerts.push({ level: 'warn', title: '予防薬が必要ない可能性があります', body: body });
+    } else {
+      alerts.push({ level: 'info', title: '頭痛の状況を入力してください',
+        body: '「月の片頭痛発作の回数」と「生活に支障が出る頭痛の月の日数」を入れると、予防療法を検討する目安に当たるかどうかを表示します。' });
+    }
+
+    // 月15日以上の頭痛
+    if (inp.hdays !== null && inp.hdays >= T.慢性片頭痛の目安_月の頭痛日数) {
+      alerts.push({ level: 'warn', title: '頭痛が月' + T.慢性片頭痛の目安_月の頭痛日数 + '日以上あります',
+        body: '3か月以上続いていれば慢性片頭痛の可能性があります。鎮痛薬の使いすぎ（MOH）が重なっていないかも確認してください。' });
+    }
+
+    // 妊娠・授乳
+    if (inp.conds.has('妊娠関連') || inp.conds.has('授乳中')) {
+      let body = '予防薬の多くは、妊娠中・授乳中の安全性が確立していません。生活指導など薬を使わない方法を優先し、薬は必要性をよく検討してください。使えない可能性のある薬は灰色で表示しています。';
+      if (inp.conds.has('妊娠中') || inp.conds.has('妊娠の可能性')) {
+        body += ' 当院の方針では、妊娠中・妊娠の可能性があるときに使える予防薬は、トリプタノール（アミトリプチリン。少量で）とインデラル（プロプラノロール）のみです。漢方の呉茱萸湯は、使えないわけではないため低い点数で残しています。';
+      }
+      alerts.push({ level: 'warn', title: '妊娠・授乳に関する注意', body: body });
+    }
+
+    // 小児（年齢の区切りは DATA.共通.年齢の区切り.小児）
+    if (inp.age !== null && inp.age < T.年齢の区切り.小児) {
+      alerts.push({ level: 'info', title: T.年齢の区切り.小児 + '歳未満の方です',
+        body: '小児の片頭痛予防は、成人とは薬の選び方や用量が異なります。薬を使わない方法で改善しないときに、少量から始めます。抗CGRP抗体（注射）と、アクイプタ（アトゲパント）・ナルティーク（リメゲパント）は' + T.年齢の区切り.小児 + '歳以上が対象です（院内方針）。' });
+    }
+
+    // 入力の確認
+    (inp.bad || []).forEach(function (t) {
+      alerts.push({ level: 'info', title: '入力の確認', body: t + '（範囲の外の数字は計算に使っていません）。' });
+    });
+    if (inp.hdays !== null && d !== null && d > inp.hdays) {
+      alerts.push({ level: 'info', title: '入力の確認', body: '生活に支障が出る頭痛の日数が、月の頭痛日数より多くなっています。入力を確認してください。' });
+    }
+    if (inp.hdays !== null && a !== null && a > inp.hdays) {
+      alerts.push({ level: 'info', title: '入力の確認', body: '発作の回数が、月の頭痛日数より多くなっています。入力を確認してください。' });
+    }
+    return alerts;
+  }
+
+  // ---------- 表示 ----------
+  // 薬効 group の意味（ガイドライン表2）
+  const GROUP_LABEL = { 1: '有効', 2: 'ある程度有効', 3: '経験的に有効', 4: '有効・副作用に注意', 5: '無効' };
+
+  const INSURANCE_BADGE = {
+    '適用':     { cls: 'b-ok',    text: '保険適用' },
+    '条件あり': { cls: 'b-cond',  text: '保険適用（条件あり）' },
+    '審査上可': { cls: 'b-cond',  text: '適応外・保険審査上は使用可' },
+    '適用外':   { cls: 'b-off',   text: '保険適用外（適応外）' },
+    '要確認':   { cls: 'b-check', text: '保険：要確認' },
+  };
+
+  function renderAlerts(alerts) {
+    $('#alerts').innerHTML = alerts.map(function (al) {
+      return '<div class="alert ' + al.level + '" role="' + (al.level === 'danger' || al.level === 'warn' ? 'alert' : 'note') + '">' +
+        '<h3>' + esc(al.title) + '</h3><p>' + esc(al.body) + '</p></div>';
+    }).join('');
+  }
+
+  function reasonLine(rs) {
+    if (rs.kind === '基本') {
+      return '<li><span class="pt base">' + esc(rs.points) + '</span><span>' + esc(rs.text) + '</span></li>';
+    }
+    const p = rs.points || 0;
+    const sign = p > 0 ? '＋' : (p < 0 ? '−' : '');
+    const cls = p > 0 ? 'plus' : (p < 0 ? 'minus' : 'zero');
+    const ptText = rs.kind === '注記' ? '※' : sign + Math.abs(p);
+    let tag = '';
+    if (rs.kind === '注意') tag = '<span class="tag caution">注意</span>';
+    if (rs.kind === '強い注意') tag = '<span class="tag strong">強い注意</span>';
+    return '<li><span class="pt ' + cls + '">' + ptText + '</span>' + tag + '<span>' + esc(rs.text) + '</span></li>';
+  }
+
+  function renderCards(results) {
+    // 開いていた「補足・注意事項」は、結果を書きかえたあとも開いたままにする
+    const openIds = $$('#cards details[open]').map(function (el) { return el.dataset.drug; });
+    let rank = 0;
+    $('#cards').innerHTML = results.map(function (r) {
+      const d = r.drug;
+      if (!r.excluded) rank += 1;
+      const level = r.excluded ? 'excluded' : (r.score >= 70 ? 'high' : (r.score >= 40 ? 'mid' : 'low'));
+
+      const badges = [];
+      if (d.グレード) {
+        badges.push('<span class="badge b-grade">推奨の強さ：' + esc(d.推奨の強さ || '—') + '</span>');
+        badges.push('<span class="badge b-grade">エビデンス ' + esc(d.グレード) + '</span>');
+        badges.push('<span class="badge b-grade">薬効 group ' + esc(d.グループ) + (GROUP_LABEL[d.グループ] ? '（' + GROUP_LABEL[d.グループ] + '）' : '') + '</span>');
+        if (d.副作用の頻度) badges.push('<span class="badge b-check">副作用の頻度：' + esc(d.副作用の頻度) + '</span>');
+      } else {
+        badges.push('<span class="badge b-check">' + esc(d.推奨度の注記 ? '推奨度：' + d.推奨度の注記 : '推奨度：空欄（予防薬の表にない）') + '</span>');
+      }
+      const hoken = d.保険 || {};
+      const ins = INSURANCE_BADGE[hoken.区分] || INSURANCE_BADGE['要確認'];
+      badges.push('<span class="badge ' + ins.cls + '">' + esc(ins.text) + '</span>');
+      if (r.excluded) badges.push('<span class="badge b-excl">使えない可能性</span>');
+      if (r.flags.has('強い注意')) badges.push('<span class="badge b-strong">強い注意</span>');
+      else if (r.flags.has('注意')) badges.push('<span class="badge b-caution">注意</span>');
+      if (r.flags.has('試し済み')) badges.push('<span class="badge b-tried">試し済み</span>');
+      if (r.flags.has('上乗せ')) badges.push('<span class="badge b-cond">' + esc(drugLabelById(d.上乗せ.元の薬)) + 'に上乗せして使う薬</span>');
+      if (r.flags.has('保険条件')) badges.push('<span class="badge b-cond">保険で使う条件を満たさない可能性（要確認）</span>');
+
+      const excl = r.excluded
+        ? '<div class="excl-box"><strong>使えない可能性：</strong>' + r.exclReasons.map(esc).join('／') + '</div>'
+        : '';
+
+      const notes = (d.補足 && d.補足.length)
+        ? '<details data-drug="' + esc(d.id) + '"' + (openIds.indexOf(d.id) !== -1 ? ' open' : '') + '><summary>補足・注意事項</summary><ul>' + d.補足.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>'
+        : '';
+
+      return '<article class="card ' + level + '" aria-label="' + esc(drugLabel(d)) + ' ' + r.score + '%">' +
+        '<div class="card-head">' +
+          '<div class="rank" aria-hidden="true">' + (r.excluded ? '－' : rank) + '</div>' +
+          '<div class="names"><h3>' + esc(d.商品名 || d.名前) + (d.商品名 ? ' <span class="brand">（' + esc(d.名前) + '）</span>' : '') + '</h3>' +
+          '<div class="class">' + esc(d.分類) + '</div></div>' +
+          '<div class="score"><span class="num">' + r.score + '</span><span class="pct">%</span><span class="lbl">条件に合う度合い</span></div>' +
+        '</div>' +
+        '<div class="bar" aria-hidden="true"><div class="bar-fill" style="width:' + r.score + '%"></div></div>' +
+        '<div class="badges">' + badges.join('') + '</div>' +
+        excl +
+        '<dl class="kv"><dt>用量の目安</dt><dd>' + esc(d.用量) + '</dd>' +
+        '<dt>保険の扱い</dt><dd>' + esc(hoken.説明) + '</dd></dl>' +
+        '<h4>点数の内訳（加点・減点の理由）</h4>' +
+        '<ul class="reasons">' + r.reasons.map(reasonLine).join('') + '</ul>' +
+        '<h4>主な副作用</h4><p class="side">' + esc(d.副作用) + '</p>' +
+        notes +
+      '</article>';
+    }).join('');
+  }
+
+  const DATA_PROBLEMS = checkData();
+
+  function update() {
+    const inp = readInputs();
+    const results = calculate(inp);
+    const alerts = buildAlerts(inp);
+    if (DATA_PROBLEMS.length) {
+      alerts.unshift({ level: 'danger', title: 'DATA の書き方を確認してください（' + DATA_PROBLEMS.length + '件）',
+        body: 'index.html の DATA に、うまく働かない行があります。' + DATA_PROBLEMS.slice(0, 5).join('／') + (DATA_PROBLEMS.length > 5 ? '／ほか' : '') });
+    }
+    renderAlerts(alerts);
+    renderCards(results);
+    const n = results.filter(function (r) { return r.excluded; }).length;
+    $('#status').textContent = DATA.薬.length + '種類の薬を評価しました' + (n ? '（うち' + n + '種類は使えない可能性）' : '') + '。';
+  }
+
+  // ---------- 入力をすべて消す ----------
+  function hasAnyInput() {
+    return $$('input', form).some(function (el) {
+      if (el.type === 'checkbox') return el.checked;
+      if (el.type === 'radio') return el.checked !== el.defaultChecked;
+      if (el.type === 'number') return el.value !== '';
+      return false;
+    });
+  }
+  function clearAll(skipConfirm) {
+    if (!skipConfirm && hasAnyInput() && !window.confirm('入力をすべて消します。よろしいですか？')) return;
+    form.reset();
+    update();
+    const first = $('#attacks');
+    if (first) first.focus();
+  }
+
+  // ---------- 動作確認用の例を入れる ----------
+  function fillSample(key) {
+    const s = SAMPLES[key];
+    if (!s) return;
+    form.reset();
+    $('#attacks').value = s.attacks;
+    $('#disabling').value = s.disabling;
+    $('#hdays').value = s.hdays;
+    $('#age').value = s.age;
+    const sev = form.querySelector('input[name=severity][value="' + s.severity + '"]');
+    if (sev) sev.checked = true;
+    const ac = form.querySelector('input[name=acute][value="' + s.acute + '"]');
+    if (ac) ac.checked = true;
+    s.conds.forEach(function (c) { const el = form.querySelector('input[data-cond="' + c + '"]'); if (el) el.checked = true; });
+    s.tried.forEach(function (id) { const el = form.querySelector('input[data-tried="' + id + '"]'); if (el) el.checked = true; });
+    update();
+  }
+
+  // ---------- イベント ----------
+  form.addEventListener('input', update);
+  // 数字の欄は 'input' で更新ずみ。'change'（欄から出たとき）でもう一度書きかえると、直後のクリックを取りこぼすので除く
+  form.addEventListener('change', function (e) { if (e.target && e.target.type === 'number') return; update(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); update(); });
+  $('#clear-btn').addEventListener('click', function () { clearAll(false); });
+  $$('button[data-sample]').forEach(function (b) {
+    b.addEventListener('click', function () { fillSample(b.dataset.sample); });
+  });
+
+  // 入力欄の数字（鎮痛薬の日数・年齢の区切り）を DATA の「共通」から入れる
+  (function fillNumbers() {
+    const M = DATA.共通.MOHの目安, Y = DATA.共通.年齢の区切り;
+    const N = { 'moh-a': M.トリプタン複合鎮痛薬の月の使用日数, 'moh-b': M.単純鎮痛薬の月の使用日数, 'age-child': Y.小児, 'age-young': Y.若年, 'age-old': Y.高齢 };
+    $$('[data-num]').forEach(function (el) { if (N[el.dataset.num] != null) el.textContent = N[el.dataset.num]; });
+  })();
+
+  // フッターの日付など
+  $('#updated').textContent = DATA.更新日;
+  $('#reviewed').textContent = DATA.医師確認;
+
+  // 試験用：ページの外（自動テスト）から計算を呼べるようにする。入力の保存には使いません
+  window.__migraineTool = { calculate: calculate, readInputs: readInputs, fillSample: fillSample, clearAll: clearAll, DATA: DATA };
+
+  update();
+})();
+</script>
+</body>
+</html>
