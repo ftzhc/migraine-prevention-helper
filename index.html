@@ -5,90 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2E449A">
+<link rel="icon" href="logo.png">
 <title>片頭痛 予防薬えらびの目安ツール（スタッフ用）</title>
 <style>
+/* 色は、福岡天神頭痛と肺のクリニックのロゴに合わせています（紺・水色・赤）。
+   「注意」（黄土色）「強い注意」（橙）「使えない可能性」（灰色）は、見分けやすいように別の色にしています。 */
 :root{
-  --bg:#f4f3ee;
+  --navy:#2E449A;      /* 主色：見出し・主なボタン・高い% */
+  --cyan:#1DC2DD;      /* 副色：アクセント・中くらいの% */
+  --cl:#E6F7FB;        /* 淡い水色：囲み・選んだ項目 */
+  --deep:#1F2E5C;      /* 濃紺 */
+  --red:#C33333;       /* 赤：重要な注意・引く点 */
+  --red-soft:#FBEAEA;
+  --ink:#1A1A1A;       /* 本文 */
+  --muted:#595959;     /* 補助の文字 */
+  --line:#D9D9D9;      /* 区切り線 */
+  --border:#BFC5CC;    /* 枠 */
+  --field:#868E96;     /* 入力欄の枠 */
+  --tint:#F5FBFD;      /* ごく淡い水色 */
+  --bg:#ffffff;
   --panel:#ffffff;
-  --ink:#26302e;
-  --muted:#5f6967;
-  --line:#d9ddd8;
-  --primary:#2f6f6a;
-  --primary-soft:#e3efed;
-  --good:#3b7f6a;
-  --good-soft:#e2f0ea;
-  --mid:#9a7b2a;
-  --mid-soft:#f6efd9;
-  --warn:#b4582e;
-  --warn-soft:#fbe9df;
-  --danger:#a4423a;
-  --danger-soft:#f7e3e1;
-  --grey:#8b9190;
-  --grey-soft:#ececea;
-  --radius:14px;
+  --primary:var(--navy);
+  --primary-soft:var(--cl);
+  --mid:#8A6D1B;       /* 「注意」の色（黄土色） */
+  --mid-ink:#6F5611;
+  --mid-soft:#F8F1DA;
+  --warn:#A14A1E;      /* 「強い注意」の色（橙） */
+  --warn-soft:#FCEBDF;
+  --grey:#7F8689;      /* 「使えない可能性」・低い%の色 */
+  --grey-soft:#EFEFEF;
+  --radius:12px;
 }
+@font-face{font-family:"ClinicGothic";src:local("Yu Gothic Medium"),local("YuGothic-Medium"),local("YuGothic Medium");font-weight:400}
+@font-face{font-family:"ClinicGothic";src:local("Yu Gothic Bold"),local("YuGothic-Bold"),local("YuGothic Bold");font-weight:700}
 *{box-sizing:border-box}
 html{font-size:18px;-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,sans-serif;
+  font-family:"ClinicGothic","游ゴシック体",YuGothic,"游ゴシック","Yu Gothic","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif;
   background:var(--bg);
   color:var(--ink);
-  line-height:1.75;
+  line-height:1.7;
+  overflow-wrap:anywhere;
 }
 .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
 h1,h2,h3,h4{line-height:1.35;margin:0}
 p{margin:0 0 .6em}
-a{color:var(--primary)}
+a{color:var(--navy)}
 
 /* ---------- ヘッダー ---------- */
-.site-header{background:var(--primary);color:#fff;padding:22px 0 20px}
-.site-header .clinic{font-size:.9rem;opacity:.9;margin:0 0 4px}
-.site-header h1{font-size:1.65rem;font-weight:700}
-.site-header .lead{margin:8px 0 12px;font-size:1rem;opacity:.95}
+.site-header{background:#fff;color:var(--ink);padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{width:48px;height:48px;flex:none;display:block}
+.site-header h1{font-size:1.35rem;font-weight:700;color:var(--navy)}
+.site-header .clinic{font-size:.85rem;display:block;font-weight:400;color:var(--muted)}
+.privacy{display:inline-flex;align-items:center;gap:6px;background:var(--cl);color:var(--navy);border-radius:999px;padding:5px 12px;font-size:.85rem;line-height:1.3;font-weight:700}
+.site-header .lead{margin:10px 0 8px;font-size:.98rem;color:var(--ink)}
 .notice{
-  background:#fff8e6;color:#4a3b12;border:2px solid #e2c777;border-radius:var(--radius);
-  padding:12px 16px;font-weight:600;font-size:1rem;line-height:1.6;
+  border-left:6px solid var(--navy);background:var(--cl);color:var(--ink);
+  padding:10px 14px;font-weight:700;font-size:1rem;line-height:1.6;border-radius:0 10px 10px 0;
 }
 .site-header .notice{margin:0}
 
+/* ---------- キャラクターと吹き出し ---------- */
+.chara-row{display:flex;align-items:center;gap:14px;margin:4px 0 12px}
+.chara-row .chara{flex:none;display:block;height:84px;width:auto}
+.chara-row .chara.doctor{height:92px}
+.bubble{position:relative;flex:1 1 auto;min-width:0;margin:0;background:var(--cl);color:var(--ink);border-radius:14px;padding:10px 14px;line-height:1.5;font-size:.98rem}
+.bubble::before{content:"";position:absolute;left:-8px;top:50%;transform:translateY(-50%);border:8px solid transparent;border-left:0;border-right-color:var(--cl)}
+
 /* ---------- 2カラム ---------- */
-.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 16px 40px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 16px 40px}
 @media (min-width:980px){
   .layout{grid-template-columns:minmax(380px,5fr) minmax(0,7fr);align-items:start}
 }
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 22px}
-.panel h2{font-size:1.3rem;color:var(--primary);padding-bottom:8px;border-bottom:2px solid var(--primary-soft);margin-bottom:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 20px}
+.panel h2{font-size:1.25rem;color:var(--navy);padding-bottom:8px;border-bottom:2px solid var(--cl);margin-bottom:12px}
 .hint{color:var(--muted);font-size:.92rem}
 
 /* ---------- 入力フォーム ---------- */
-fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px 6px;margin:0 0 14px;min-width:0}
-legend{font-weight:700;color:var(--primary);padding:0 6px;font-size:1.05rem}
+fieldset{border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 6px;margin:0 0 14px;min-width:0}
+legend{font-weight:700;color:var(--navy);padding:0 6px;font-size:1.05rem}
 .field{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 10px}
 .field label{flex:1 1 220px}
 .field input[type=number]{
-  width:120px;min-height:46px;font-size:1.1rem;padding:6px 10px;border:1px solid #b7bdbb;border-radius:10px;
-  background:#fff;color:var(--ink);
+  width:120px;min-height:46px;font-size:1.1rem;padding:6px 10px;border:1.5px solid var(--field);border-radius:10px;
+  background:#fff;color:var(--ink);font-family:inherit;
 }
 .field .unit{color:var(--muted)}
-input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7fb3ad;outline-offset:2px}
-.sub{font-weight:600;margin:8px 0 4px}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.sub{font-weight:700;margin:8px 0 4px}
 .choices{display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:10px}
 .check,.radio{
   display:inline-flex;align-items:center;gap:8px;
-  min-height:46px;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:999px;background:#fafaf8;
+  min-height:46px;padding:6px 14px 6px 10px;border:1.5px solid var(--border);border-radius:999px;background:#fff;
   cursor:pointer;user-select:none;line-height:1.3;
 }
-.check:hover,.radio:hover{border-color:var(--primary)}
-.check input,.radio input{width:1.35em;height:1.35em;margin:0;accent-color:var(--primary);flex:none}
-.check:has(input:checked),.radio:has(input:checked){background:var(--primary-soft);border-color:var(--primary);font-weight:600}
+.check:hover,.radio:hover{border-color:var(--navy)}
+.check input,.radio input{width:1.35em;height:1.35em;margin:0;accent-color:var(--navy);flex:none}
+.check:has(input:checked),.radio:has(input:checked){background:var(--cl);border-color:var(--navy);color:var(--deep);font-weight:700}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:48px;padding:8px 20px;border-radius:12px;border:2px solid var(--primary);
-  background:var(--primary);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;text-decoration:none;
+  min-height:48px;padding:8px 20px;border-radius:10px;border:2px solid var(--navy);
+  background:var(--navy);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;
 }
-.btn.secondary{background:#fff;color:var(--primary)}
-.btn.small{min-height:40px;padding:4px 14px;font-size:.95rem;font-weight:600}
+.btn.secondary{background:#fff;color:var(--navy)}
+.btn.small{min-height:44px;padding:4px 14px;font-size:.95rem;font-weight:700}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .to-results{display:none}
 @media (max-width:979px){.to-results{display:inline-flex}}
@@ -101,85 +125,87 @@ details.samples .btn-row{margin-top:10px}
 .results-head .src{color:var(--muted);font-size:.9rem}
 .status{color:var(--muted);font-size:.9rem;margin:4px 0 10px}
 .alert{
-  border-radius:12px;padding:12px 14px 12px 16px;margin:0 0 12px;border-left:8px solid var(--grey);background:var(--grey-soft);
+  border-radius:0 10px 10px 0;padding:10px 14px 10px 14px;margin:0 0 12px;border-left:6px solid var(--grey);background:var(--grey-soft);
 }
 .alert h3{font-size:1.05rem;margin-bottom:2px}
 .alert p{margin:0}
-.alert.danger{border-left-color:var(--danger);background:var(--danger-soft)}
-.alert.danger h3{color:var(--danger)}
-.alert.warn{border-left-color:var(--warn);background:var(--warn-soft)}
-.alert.warn h3{color:var(--warn)}
-.alert.ok{border-left-color:var(--good);background:var(--good-soft)}
-.alert.ok h3{color:var(--good)}
-.alert.info{border-left-color:var(--primary);background:var(--primary-soft)}
-.alert.info h3{color:var(--primary)}
+.alert.danger{border-left-color:var(--red);background:var(--red-soft)}
+.alert.danger h3{color:var(--red)}
+.alert.warn{border-left-color:var(--mid);background:var(--mid-soft)}
+.alert.warn h3{color:var(--mid-ink)}
+.alert.ok{border-left-color:var(--navy);background:var(--cl)}
+.alert.ok h3{color:var(--navy)}
+.alert.info{border-left-color:var(--cyan);background:var(--tint)}
+.alert.info h3{color:var(--navy)}
 
 .legend{font-size:.9rem;color:var(--muted);margin:14px 0 10px}
-.group-title{font-size:1.2rem;color:var(--primary);border-top:2px solid var(--primary-soft);padding-top:14px;margin:22px 0 4px}
-.tried-sub{flex-basis:100%;font-weight:600;margin:6px 0 0;color:var(--muted)}
-details.principles{background:var(--primary-soft);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:.95rem}
-details.principles summary{cursor:pointer;font-weight:700;color:var(--primary)}
+.group-title{font-size:1.2rem;color:var(--navy);border-top:2px solid var(--cl);padding-top:14px;margin:22px 0 4px}
+.tried-sub{flex-basis:100%;font-weight:700;margin:6px 0 0;color:var(--muted)}
+details.principles{background:var(--cl);border-radius:var(--radius);padding:10px 14px;margin:0 0 14px;font-size:.95rem}
+details.principles summary{cursor:pointer;font-weight:700;color:var(--navy)}
 details.principles ul{margin:8px 0 2px;padding-left:1.3em}
 details.principles li{margin:2px 0}
 .legend .badge{vertical-align:middle}
 
 .card{
-  background:var(--panel);border:1px solid var(--line);border-left:10px solid var(--good);
-  border-radius:var(--radius);padding:16px 18px 14px;margin:0 0 14px;
+  background:var(--panel);border:1px solid var(--line);border-left:10px solid var(--navy);
+  border-radius:var(--radius);padding:14px 16px 12px;margin:0 0 14px;
 }
-.card.mid{border-left-color:var(--mid)}
+.card.mid{border-left-color:var(--cyan)}
 .card.low{border-left-color:var(--grey)}
 .card.excluded{border-left-color:var(--grey);background:var(--grey-soft);color:var(--muted)}
 .card-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 14px}
 .card-head .rank{
-  flex:none;width:2.1em;height:2.1em;border-radius:50%;background:var(--primary);color:#fff;
+  flex:none;width:2.1em;height:2.1em;border-radius:50%;background:var(--navy);color:#fff;
   display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;margin-top:3px;
 }
 .card.excluded .rank{background:var(--grey)}
 .card-head .names{flex:1 1 220px;min-width:0}
-.card-head h3{font-size:1.3rem}
-.card-head .brand{display:inline-block;white-space:nowrap;font-size:1rem;font-weight:500;color:var(--muted)}
+.card-head h3{font-size:1.3rem;color:var(--deep)}
+.card.excluded .card-head h3{color:var(--muted)}
+.card-head .brand{display:inline-block;white-space:nowrap;font-size:1rem;font-weight:400;color:var(--muted)}
 .card-head .class{color:var(--muted);font-size:.92rem}
-.score{flex:none;text-align:right;line-height:1}
+.score{flex:none;text-align:right;line-height:1;color:var(--navy)}
+.card.low .score,.card.excluded .score{color:var(--muted)}
 .score .num{font-size:2.3rem;font-weight:700}
 .score .pct{font-size:1.1rem;font-weight:700;margin-left:2px}
-.score .lbl{display:block;font-size:.78rem;color:var(--muted);margin-top:4px}
-.bar{height:14px;background:#e6e8e5;border-radius:7px;overflow:hidden;margin:10px 0 10px}
-.bar-fill{height:100%;background:var(--good);border-radius:7px;transition:width .25s}
-.card.mid .bar-fill{background:var(--mid)}
+.score .lbl{display:block;font-size:.78rem;color:var(--muted);margin-top:4px;font-weight:400}
+.bar{height:14px;background:#E4E8EC;border-radius:7px;overflow:hidden;margin:10px 0 10px}
+.bar-fill{height:100%;background:var(--navy);border-radius:7px;transition:width .25s}
+.card.mid .bar-fill{background:var(--cyan)}
 .card.low .bar-fill,.card.excluded .bar-fill{background:var(--grey)}
 .badges{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:10px}
 .badge{display:inline-block;max-width:100%;padding:2px 11px;border-radius:14px;font-size:.85rem;font-weight:700;line-height:1.6;border:1px solid transparent}
-.b-grade{background:var(--primary-soft);color:var(--primary);border-color:#bcd8d4}
-.b-ok{background:var(--good-soft);color:var(--good);border-color:#b9d9cc}
-.b-cond{background:var(--mid-soft);color:#7a5f17;border-color:#e3d3a1}
-.b-off{background:var(--warn-soft);color:var(--warn);border-color:#ebc3ad}
-.b-caution{background:var(--mid-soft);color:#7a5f17;border-color:#e3d3a1}
-.b-strong{background:var(--warn-soft);color:var(--warn);border-color:#ebc3ad}
-.b-excl{background:#dfe1df;color:#4e5452;border-color:#c7cbc8}
-.b-tried{background:#e8e6f1;color:#4c4470;border-color:#cbc5de}
-.b-check{background:#f1f1f1;color:#555;border-color:#d5d5d5}
-.excl-box{background:#fff;border:1px solid #cfd3d1;border-radius:10px;padding:10px 12px;margin-bottom:10px;color:var(--ink)}
-.excl-box strong{color:var(--danger)}
+.b-grade{background:var(--cl);color:var(--navy);border-color:#B5E3EE}
+.b-ok{background:#fff;color:var(--navy);border-color:var(--navy)}
+.b-cond{background:var(--mid-soft);color:var(--mid-ink);border-color:#E2D2A0}
+.b-off{background:var(--warn-soft);color:var(--warn);border-color:#EBC3AD}
+.b-caution{background:var(--mid-soft);color:var(--mid-ink);border-color:#E2D2A0}
+.b-strong{background:var(--warn-soft);color:var(--warn);border-color:#EBC3AD}
+.b-excl{background:#DDDFE1;color:#44494C;border-color:#C4C8CB}
+.b-tried{background:#E9ECF7;color:var(--deep);border-color:#C5CBE6}
+.b-check{background:#F1F1F1;color:#4D4D4D;border-color:#D5D5D5}
+.excl-box{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;color:var(--ink)}
+.excl-box strong{color:var(--red)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px;font-size:.98rem}
 .kv dt{font-weight:700;color:var(--muted);white-space:nowrap}
 .kv dd{margin:0}
-.card h4{font-size:1rem;color:var(--primary);margin:10px 0 4px}
+.card h4{font-size:1rem;color:var(--navy);margin:10px 0 4px}
 .card.excluded h4{color:var(--muted)}
 .reasons{list-style:none;margin:0;padding:0}
-.reasons li{display:flex;gap:10px;align-items:baseline;padding:3px 0;border-bottom:1px dotted #e1e4e1}
+.reasons li{display:flex;gap:10px;align-items:baseline;padding:3px 0;border-bottom:1px dotted #D5DADF}
 .reasons li:last-child{border-bottom:none}
 .reasons .pt{flex:none;min-width:3.4em;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.reasons .plus{color:var(--good)}
-.reasons .minus{color:var(--warn)}
+.reasons .plus{color:var(--navy)}
+.reasons .minus{color:var(--red)}
 .reasons .zero{color:var(--muted)}
 .reasons .base{color:var(--muted)}
-.reasons .tag{flex:none;font-size:.8rem;padding:0 8px;border-radius:999px;background:#eef0ee;color:#555;line-height:1.6;white-space:nowrap}
-.reasons .tag.caution{background:var(--mid-soft);color:#7a5f17}
+.reasons .tag{flex:none;font-size:.8rem;padding:0 8px;border-radius:999px;background:#EEF0F1;color:#4D4D4D;line-height:1.6;white-space:nowrap;font-weight:700}
+.reasons .tag.caution{background:var(--mid-soft);color:var(--mid-ink)}
 .reasons .tag.strong{background:var(--warn-soft);color:var(--warn)}
 .card .side{font-size:.98rem}
 .card details{margin-top:8px}
-.card summary{cursor:pointer;color:var(--primary);font-weight:600}
+.card summary{cursor:pointer;color:var(--navy);font-weight:700}
 .card.excluded summary{color:var(--muted)}
 .card details ul{margin:6px 0 0;padding-left:1.3em}
 
@@ -187,16 +213,19 @@ details.principles li{margin:2px 0}
 .site-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.95rem}
 .site-footer .notice{margin-bottom:14px}
 .site-footer ul{margin:8px 0 0;padding-left:1.3em}
-.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-weight:700}
 
 @media (max-width:480px){
   html{font-size:17px}
-  .site-header h1{font-size:1.4rem}
+  .site-header h1{font-size:1.15rem}
+  .brand .logo{width:42px;height:42px}
   .score .num{font-size:2rem}
   .panel{padding:14px 12px 18px}
+  .chara-row .chara{height:68px}
+  .chara-row .chara.doctor{height:76px}
 }
 @media print{
-  .site-header,.inputs,.to-results,.btn,details.samples{display:none !important}
+  .site-header .lead,.privacy,.inputs,.to-results,.btn,details.samples,.chara-row{display:none !important}
   .layout{display:block;padding:0}
   .card{break-inside:avoid;border:1px solid #999}
   body{background:#fff}
@@ -206,8 +235,10 @@ details.principles li{margin:2px 0}
 <body>
 <header class="site-header">
   <div class="wrap">
-    <p class="clinic">福岡天神頭痛と肺のクリニック　医師・スタッフ用（下書き版）</p>
-    <h1>片頭痛 予防薬えらびの目安ツール</h1>
+    <div class="head-row">
+      <div class="brand"><img id="brandLogo" class="logo" alt="" width="48" height="48"><h1>片頭痛 予防薬えらびの目安ツール<span class="clinic">福岡天神頭痛と肺のクリニック　医師・スタッフ用（下書き版）</span></h1></div>
+      <span class="privacy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>入力は保存・送信しません</span>
+    </div>
     <p class="lead">患者さんの条件を入れると、片頭痛の予防薬ごとに「入力した条件にどれだけ合うか」を 0〜100% で計算し、高い順に理由とともに表示します。</p>
     <div class="notice">このツールは診察の補助です。%は入力条件に合う度合いの目安で、効果の確率ではありません。処方は医師が判断します。</div>
   </div>
@@ -217,7 +248,8 @@ details.principles li{margin:2px 0}
   <!-- ===================== 入力 ===================== -->
   <section class="panel inputs" aria-labelledby="inputs-title">
     <h2 id="inputs-title">患者さんの条件を入力</h2>
-    <p class="hint">入力すると結果（パソコンでは右側、スマホでは下側）がすぐに更新されます。入力した内容はこの画面の中だけで使い、保存も送信もしません。</p>
+    <div class="chara-row"><img id="charaKoala" class="chara koala" alt="" width="91" height="84"><p class="bubble">患者さんの条件を入れてください。入力するたびに、結果がすぐに変わります。</p></div>
+    <p class="hint">結果は、パソコンでは右側、スマホでは下側に出ます。入力した内容はこの画面の中だけで使い、保存も送信もしません。</p>
 
     <form id="form" autocomplete="off" novalidate>
       <fieldset>
@@ -356,6 +388,7 @@ details.principles li{margin:2px 0}
       <h2 id="results-title">結果（条件に合う度合いの目安）</h2>
       <span class="src">出典：頭痛の診療ガイドライン2021（予防療法の章 CQ II-3-1〜3）</span>
     </div>
+    <div class="chara-row"><img id="charaDoctor" class="chara doctor" alt="" width="92" height="92"><p class="bubble">%は「入力した条件に合う度合い」の目安です。効く確率ではありません。処方は医師が判断します。</p></div>
     <p class="status" id="status" aria-live="polite"></p>
     <div id="alerts"></div>
     <p class="legend">
@@ -486,6 +519,9 @@ details.principles li{margin:2px 0}
        ・トピナ（トピラマート）：セレニカ（バルプロ酸）を処方したうえで上乗せして処方する
    ===================================================================================== */
 const DATA = {
+  // 画面に出す画像（index.html と同じ場所に置いたファイルの名前。'' にすると表示しません）
+  画像: { ロゴ: 'logo.png', コアラ: 'chara-koala.jpg', 先生: 'chara-doctor.jpg' },
+
   更新日: '2026-12-10',   // 画面の下に表示する「最終更新日」
   医師確認: '一部済（2026-12-10 院長に確認した項目を反映。漢方薬の内容、そのほかの注意の判定、薬の説明の文章は未確認）',   // すべて確認したら「済（2026-xx-xx 〇〇）」などに書きかえる
 
@@ -1868,6 +1904,18 @@ const SAMPLES = {
     const M = DATA.共通.MOHの目安, Y = DATA.共通.年齢の区切り;
     const N = { 'moh-a': M.トリプタン複合鎮痛薬の月の使用日数, 'moh-b': M.単純鎮痛薬の月の使用日数, 'age-child': Y.小児, 'age-young': Y.若年, 'age-old': Y.高齢 };
     $$('[data-num]').forEach(function (el) { if (N[el.dataset.num] != null) el.textContent = N[el.dataset.num]; });
+  })();
+
+  // ロゴとキャラクターの画像（DATA の「画像」で指定。名前が空のとき・読み込めないときは表示しない）
+  (function setImages() {
+    const G = DATA.画像 || {};
+    [['brandLogo', G.ロゴ], ['charaKoala', G.コアラ], ['charaDoctor', G.先生]].forEach(function (pair) {
+      const el = document.getElementById(pair[0]);
+      if (!el) return;
+      if (!pair[1]) { el.remove(); return; }
+      el.addEventListener('error', function () { el.remove(); });
+      el.setAttribute('src', pair[1]);
+    });
   })();
 
   // フッターの日付など
