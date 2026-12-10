@@ -28,13 +28,15 @@
   --panel:#ffffff;
   --primary:var(--navy);
   --primary-soft:var(--cl);
-  --mid:#8A6D1B;       /* 「注意」の色（黄土色） */
-  --mid-ink:#6F5611;
-  --mid-soft:#F8F1DA;
+  --mid:#8A6D1B;       /* 黄土色：結果の上に出る注意の囲みの左の線 */
+  --mid-ink:#6F5611;   /* 「注意」のしるしの文字（黄土色） */
+  --mid-soft:#F8F1DA;  /* 「注意」のしるしの背景 */
   --warn:#A14A1E;      /* 「強い注意」の色（橙） */
   --warn-soft:#FCEBDF;
-  --grey:#7F8689;      /* 「使えない可能性」・低い%の色 */
+  --grey:#7F8689;      /* 「使えない可能性」と低い%の、棒・左の線の色 */
   --grey-soft:#EFEFEF;
+  --excl-ink:#44494C;  /* 「使えない可能性」のしるしの文字 */
+  --excl-bg:#DDDFE1;   /* 「使えない可能性」のしるしの背景 */
   --radius:12px;
 }
 @font-face{font-family:"ClinicGothic";src:local("Yu Gothic Medium"),local("YuGothic-Medium"),local("YuGothic Medium");font-weight:400}
@@ -58,7 +60,8 @@ a{color:var(--navy)}
 .site-header{background:#fff;color:var(--ink);padding:10px 0 12px;border-bottom:1px solid var(--line)}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand .logo{width:48px;height:48px;flex:none;display:block}
+.brand .logo{width:48px;height:48px;object-fit:contain;flex:none;display:block}
+.site-header h1 .nb{display:inline-block}
 .site-header h1{font-size:1.35rem;font-weight:700;color:var(--navy)}
 .site-header .clinic{font-size:.85rem;display:block;font-weight:400;color:var(--muted)}
 .privacy{display:inline-flex;align-items:center;gap:6px;background:var(--cl);color:var(--navy);border-radius:999px;padding:5px 12px;font-size:.85rem;line-height:1.3;font-weight:700}
@@ -72,9 +75,11 @@ a{color:var(--navy)}
 /* ---------- キャラクターと吹き出し ---------- */
 .chara-row{display:flex;align-items:center;gap:14px;margin:4px 0 12px}
 .chara-row .chara{flex:none;display:block;height:84px;width:auto}
-.chara-row .chara.doctor{height:92px}
+.chara-row .chara.doctor{height:92px;width:64px;object-fit:cover;object-position:61% 50%}
 .bubble{position:relative;flex:1 1 auto;min-width:0;margin:0;background:var(--cl);color:var(--ink);border-radius:14px;padding:10px 14px;line-height:1.5;font-size:.98rem}
 .bubble::before{content:"";position:absolute;left:-8px;top:50%;transform:translateY(-50%);border:8px solid transparent;border-left:0;border-right-color:var(--cl)}
+.chara-row:not(:has(.chara)) .bubble::before,.chara-row .bubble:first-child::before{display:none}
+img:not([src]){display:none !important}
 
 /* ---------- 2カラム ---------- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 16px 40px}
@@ -159,7 +164,7 @@ details.principles li{margin:2px 0}
   flex:none;width:2.1em;height:2.1em;border-radius:50%;background:var(--navy);color:#fff;
   display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;margin-top:3px;
 }
-.card.excluded .rank{background:var(--grey)}
+.card.excluded .rank{background:#6B7275}
 .card-head .names{flex:1 1 220px;min-width:0}
 .card-head h3{font-size:1.3rem;color:var(--deep)}
 .card.excluded .card-head h3{color:var(--muted)}
@@ -182,7 +187,7 @@ details.principles li{margin:2px 0}
 .b-off{background:var(--warn-soft);color:var(--warn);border-color:#EBC3AD}
 .b-caution{background:var(--mid-soft);color:var(--mid-ink);border-color:#E2D2A0}
 .b-strong{background:var(--warn-soft);color:var(--warn);border-color:#EBC3AD}
-.b-excl{background:#DDDFE1;color:#44494C;border-color:#C4C8CB}
+.b-excl{background:var(--excl-bg);color:var(--excl-ink);border-color:#C4C8CB}
 .b-tried{background:#E9ECF7;color:var(--deep);border-color:#C5CBE6}
 .b-check{background:#F1F1F1;color:#4D4D4D;border-color:#D5D5D5}
 .excl-box{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;color:var(--ink)}
@@ -222,12 +227,13 @@ details.principles li{margin:2px 0}
   .score .num{font-size:2rem}
   .panel{padding:14px 12px 18px}
   .chara-row .chara{height:68px}
-  .chara-row .chara.doctor{height:76px}
+  .chara-row .chara.doctor{height:76px;width:53px}
 }
 @media print{
   .site-header .lead,.privacy,.inputs,.to-results,.btn,details.samples,.chara-row{display:none !important}
   .layout{display:block;padding:0}
-  .card{break-inside:avoid;border:1px solid #999}
+  .card{break-inside:avoid;border-top-color:#999;border-right-color:#999;border-bottom-color:#999}
+  .card-head .rank,.bar,.bar-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
 }
 </style>
@@ -236,7 +242,7 @@ details.principles li{margin:2px 0}
 <header class="site-header">
   <div class="wrap">
     <div class="head-row">
-      <div class="brand"><img id="brandLogo" class="logo" alt="" width="48" height="48"><h1>片頭痛 予防薬えらびの目安ツール<span class="clinic">福岡天神頭痛と肺のクリニック　医師・スタッフ用（下書き版）</span></h1></div>
+      <div class="brand"><img id="brandLogo" class="logo" alt="" width="48" height="48"><h1>片頭痛 <span class="nb">予防薬えらびの</span><span class="nb">目安ツール</span><span class="clinic"><span class="nb">福岡天神頭痛と肺のクリニック</span>　<span class="nb">医師・スタッフ用（下書き版）</span></span></h1></div>
       <span class="privacy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>入力は保存・送信しません</span>
     </div>
     <p class="lead">患者さんの条件を入れると、片頭痛の予防薬ごとに「入力した条件にどれだけ合うか」を 0〜100% で計算し、高い順に理由とともに表示します。</p>
@@ -1909,6 +1915,9 @@ const SAMPLES = {
   // ロゴとキャラクターの画像（DATA の「画像」で指定。名前が空のとき・読み込めないときは表示しない）
   (function setImages() {
     const G = DATA.画像 || {};
+    // ブラウザのタブに出るロゴも、DATA の「ロゴ」に合わせる（'' なら出さない）
+    const ic = document.querySelector('link[rel="icon"]');
+    if (ic) { if (G.ロゴ) ic.setAttribute('href', G.ロゴ); else ic.remove(); }
     [['brandLogo', G.ロゴ], ['charaKoala', G.コアラ], ['charaDoctor', G.先生]].forEach(function (pair) {
       const el = document.getElementById(pair[0]);
       if (!el) return;
